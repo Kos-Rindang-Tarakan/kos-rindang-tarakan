@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# pre-push: whole-repo gate. Catches files pre-commit only checked in
+# isolation and anything that slipped through with --no-verify.
+set -euo pipefail
+
+bun run fmt:check
+bun run lint
+bun run type:check

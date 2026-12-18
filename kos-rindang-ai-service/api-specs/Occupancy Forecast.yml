@@ -1,0 +1,171 @@
+info:
+  name: Occupancy Forecast
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/ai/forecast"
+  body:
+    type: json
+    data: |-
+      {
+        // 1-6, dihitung mulai bulan setelah `date`
+        "months_ahead": 3,
+        // YYYY-MM-DD, hanya bulannya yang dipakai. Rentang yang diterima: 2026-11-01 s.d. 2027-04-30
+        "date": "2026-11-01"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: "200"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/forecast"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "months_ahead": 3,
+            "date": "2026-11-01"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "total_rooms": 46,
+            "historical": [
+              { "month": "2025-12", "occupancy_rate": 76.1 },
+              { "month": "2026-01", "occupancy_rate": 71.7 },
+              { "month": "2026-02", "occupancy_rate": 67.4 },
+              { "month": "2026-03", "occupancy_rate": 69.6 },
+              { "month": "2026-04", "occupancy_rate": 65.2 },
+              { "month": "2026-05", "occupancy_rate": 69.6 },
+              { "month": "2026-06", "occupancy_rate": 93.5 },
+              { "month": "2026-07", "occupancy_rate": 95.7 },
+              { "month": "2026-08", "occupancy_rate": 93.5 },
+              { "month": "2026-09", "occupancy_rate": 89.1 },
+              { "month": "2026-10", "occupancy_rate": 87.0 },
+              { "month": "2026-11", "occupancy_rate": 87.0 }
+            ],
+            "forecast": [
+              { "month": "2026-12", "predicted_occupancy_rate": 74.6, "lower_bound": 73.6, "upper_bound": 75.7 },
+              { "month": "2027-01", "predicted_occupancy_rate": 70.3, "lower_bound": 69.2, "upper_bound": 71.4 },
+              { "month": "2027-02", "predicted_occupancy_rate": 67.4, "lower_bound": 66.3, "upper_bound": 68.5 }
+            ],
+            "warnings": [],
+            "latency_ms": 0.11
+          }
+  - name: "200 (melewati akhir ramalan + warnings)"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/forecast"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "months_ahead": 6,
+            "date": "2027-02-01"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "total_rooms": 46,
+            "historical": [
+              { "month": "2025-12", "occupancy_rate": 76.1 },
+              { "month": "2026-01", "occupancy_rate": 71.7 },
+              { "month": "2026-02", "occupancy_rate": 67.4 },
+              { "month": "2026-03", "occupancy_rate": 69.6 },
+              { "month": "2026-04", "occupancy_rate": 65.2 },
+              { "month": "2026-05", "occupancy_rate": 69.6 },
+              { "month": "2026-06", "occupancy_rate": 93.5 },
+              { "month": "2026-07", "occupancy_rate": 95.7 },
+              { "month": "2026-08", "occupancy_rate": 93.5 },
+              { "month": "2026-09", "occupancy_rate": 89.1 },
+              { "month": "2026-10", "occupancy_rate": 87.0 },
+              { "month": "2026-11", "occupancy_rate": 87.0 }
+            ],
+            "forecast": [
+              { "month": "2027-03", "predicted_occupancy_rate": 71.0, "lower_bound": 69.9, "upper_bound": 72.1 },
+              { "month": "2027-04", "predicted_occupancy_rate": 65.9, "lower_bound": 64.9, "upper_bound": 67.0 },
+              { "month": "2027-05", "predicted_occupancy_rate": 68.8, "lower_bound": 67.8, "upper_bound": 69.9 }
+            ],
+            "warnings": [
+              "Model hanya meramal sampai 2027-05, sehingga hanya 3 dari 6 bulan yang tersedia. Model perlu dilatih ulang dengan data terbaru."
+            ],
+            "latency_ms": 0.08
+          }
+  - name: "422 (months_ahead di luar 1-6)"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/forecast"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "months_ahead": 7,
+            "date": "2026-11-01"
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "detail": [
+              {
+                "type": "less_than_equal",
+                "loc": ["body", "months_ahead"],
+                "msg": "Input should be less than or equal to 6",
+                "input": 7,
+                "ctx": { "le": 6 }
+              }
+            ]
+          }
+  - name: "422 (date di luar jangkauan model)"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/forecast"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "months_ahead": 3,
+            "date": "2027-05-01"
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "detail": "Tanggal 2027-05-01 di luar jangkauan model. Gunakan tanggal 2026-11-01 sampai 2027-04-30; di luar itu model perlu dilatih ulang dengan data okupansi terbaru."
+          }

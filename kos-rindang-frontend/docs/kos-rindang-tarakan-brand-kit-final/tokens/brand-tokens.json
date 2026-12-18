@@ -1,0 +1,62 @@
+{
+  "brand": {
+    "name": "Kos Rindang Tarakan",
+    "tagline": "Hunian Asri. Hidup Lebih Nyaman.",
+    "location": "Tarakan, Kalimantan Utara",
+    "audience": "Pekerja kantoran dan profesional di Tarakan",
+    "version": "Final (Solid Green + Coklat Muda Shiny Buttons)"
+  },
+  "colors": {
+    "primary_green": {
+      "evergreen_950": "#051E15",
+      "deep_forest_900": "#093022",
+      "emerald_800": "#114D37",
+      "leaf_700": "#1B6B4E",
+      "mint_100": "#E9F4EF",
+      "surface_50": "#F7FAF8"
+    },
+    "accent_brown": {
+      "coklat_muda": "#C49A6C",
+      "coklat_muda_hover": "#B38656",
+      "champagne_logo": "#DFBB82",
+      "teak_700": "#8F6632",
+      "cream_100": "#FAF5EE"
+    },
+    "neutral": {
+      "ink": "#14241E",
+      "muted": "#50635B",
+      "border": "#DCE6E1",
+      "white": "#FFFFFF"
+    }
+  },
+  "typography": {
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap",
+    "headline": {
+      "family": "Outfit",
+      "weights": [
+        600,
+        700,
+        800
+      ],
+      "usage": "Judul hero (800 ExtraBold), heading section (700/800), angka KPI"
+    },
+    "body": {
+      "family": "Montserrat",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "usage": "Paragraf, navigasi, tombol, label form, harga, tabel"
+    }
+  },
+  "components": {
+    "shiny_button_coklat_muda": {
+      "background": "#C49A6C",
+      "hover_background": "#B38656",
+      "text_color": "#FFFFFF",
+      "tailwind_classes": "inline-flex justify-center whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold text-white bg-[#C49A6C] hover:bg-[#B38656] shadow focus:outline-none focus:ring focus:ring-[#C49A6C]/50 relative overflow-hidden before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,theme(colors.white/.55)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:[transition:background-position_0s_ease] hover:before:bg-[position:-100%_0,0_0] hover:before:duration-[1500ms]"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+info:
+  name: Chat Intent
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/ai/chat"
+  body:
+    type: json
+    data: |-
+      {
+        "message": "air di kamar d10 mati nih",
+        "session_id": "sess_web_001",
+        "channel": "web" // web | whatsapp
+        // Opsional tetapi gw saranin masukin data asli stok kamar agar jawaban lebih aktual dan realtime
+        //   "room_stock_snapshot": {
+        //     "Deluxe": 2,
+        //     "Ekonomi": 2,
+        //     "Exclusive": 2
+        //   },
+        // Kalau user sudah login aja
+        //   "user_room_number": "D10"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: "200"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/chat"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "message": "air di kamar d10 mati nih",
+            "session_id": "sess_web_001",
+            "channel": "web" // web | whatsapp
+            // Opsional tetapi gw saranin masukin data asli stok kamar agar jawaban lebih aktual dan realtime
+            //   "room_stock_snapshot": {
+            //     "Deluxe": 2,
+            //     "Ekonomi": 2,
+            //     "Exclusive": 2
+            //   },
+            // Kalau user sudah login aja
+            //   "user_room_number": "D10"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: date
+          value: Thu, 03 Dec 2026 13:48:28 GMT
+        - name: server
+          value: uvicorn
+        - name: content-length
+          value: "575"
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "session_id": "sess_web_001",
+            "channel": "web",
+            "intent": "keluhan_fasilitas",
+            "confidence": 0.9827,
+            "action": "escalate_ticket",
+            "reply": "Terima kasih atas laporannya. Keluhan fasilitas Anda telah kami catat sebagai tiket prioritas untuk segera ditindaklanjuti oleh Admin Kos Rindang Tarakan. Mohon pastikan nomor kamar dan detail kendala sudah tercantum ya.",
+            "llm_provider": "rule_guardrail",
+            "retrieved_doc_ids": [],
+            "escalate_to_admin": true,
+            "ticket_payload": {
+              "priority": "HIGH",
+              "category": "keluhan_fasilitas",
+              "room_number": null,
+              "summary": "air di kamar d10 mati nih"
+            },
+            "latency_ms": 46.2
+          }

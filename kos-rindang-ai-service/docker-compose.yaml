@@ -1,0 +1,23 @@
+# Docker Compose for running the Model
+services:
+  model:
+    # Use the image from the GitHub Container Registry
+    image: ghcr.io/kos-rindang-tarakan/ai-service:latest
+    container_name: ai-service
+    restart: unless-stopped
+    env_file:
+      - .env
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    networks:
+      - kos-rindang
+
+    # Or uncomment to build it from Dockerfile
+    # build:
+    #  context: .
+    #  dockerfile: Dockerfile
+
+networks:
+  kos-rindang:

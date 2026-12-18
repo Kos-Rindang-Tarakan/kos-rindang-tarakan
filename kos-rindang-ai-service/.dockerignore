@@ -1,0 +1,10 @@
+# Allowlist: only what the image needs (keeps .env, .venv, ref/, training/ out)
+*
+!app/
+!data/
+!models/
+!requirements.txt
+
+# IndoBERT weights come from Hugging Face at build time
+models/*_indobert_best/
+**/__pycache__

@@ -1,0 +1,80 @@
+/* Kos Rindang Tarakan — Brand Design Tokens Final (Solid Green + Coklat Muda Shiny Buttons) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap');
+
+:root {
+  /* Primary Solid Green Palette (Dominan Hijau) */
+  --kr-green-950: #051E15;   /* Evergreen Deep — Footer & darkest surface */
+  --kr-green-900: #093022;   /* Deep Forest — Primary brand & logo BG */
+  --kr-green-800: #114D37;   /* Emerald Rindang — Hover & secondary dark */
+  --kr-green-700: #1B6B4E;   /* Leaf Emerald — Accent green */
+  --kr-green-100: #E9F4EF;   /* Mint Mist — Soft available badge */
+
+  /* Coklat Muda & Champagne Accents (Buttons & Warm Highlights) */
+  --kr-brown-light: #C49A6C; /* Coklat Muda — Primary Shiny Button */
+  --kr-brown-hover: #B38656; /* Coklat Muda Hover */
+  --kr-gold-400: #DFBB82;    /* Champagne Gold — Logo foreground */
+  --kr-brown-700: #8F6632;   /* Teak Brown — Accessible accent text on white */
+  --kr-cream-100: #FAF5EE;   /* Soft Cream — Warm light surface */
+
+  /* Neutrals */
+  --kr-ink: #14241E;
+  --kr-muted: #50635B;
+  --kr-border: #DCE6E1;
+  --kr-surface: #F7FAF8;
+  --kr-white: #FFFFFF;
+
+  /* Typography */
+  --kr-font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --kr-font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  /* Radius & Shadows */
+  --kr-radius-sm: 0.5rem;
+  --kr-radius-md: 1rem;
+  --kr-radius-lg: 1.5rem;
+  --kr-radius-pill: 9999px;
+  --kr-shadow-card: 0 10px 30px -10px rgba(9, 48, 34, 0.10);
+}
+
+.kr-headline {
+  font-family: var(--kr-font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Shiny Button — Coklat Muda (Cruip Hover Shine Effect) */
+.btn-shiny-brown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--kr-font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: var(--kr-brown-light);
+  box-shadow: 0 4px 14px -2px rgba(9, 48, 34, 0.18);
+  transition: background-color 200ms ease;
+}
+.btn-shiny-brown:hover {
+  background-color: var(--kr-brown-hover);
+}
+.btn-shiny-brown::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: linear-gradient(45deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%, transparent 100%);
+  background-size: 250% 250%, 100% 100%;
+  background-position: 200% 0, 0 0;
+  background-repeat: no-repeat;
+  transition: background-position 0s ease;
+  pointer-events: none;
+}
+.btn-shiny-brown:hover::before {
+  background-position: -100% 0, 0 0;
+  transition-duration: 1500ms;
+}

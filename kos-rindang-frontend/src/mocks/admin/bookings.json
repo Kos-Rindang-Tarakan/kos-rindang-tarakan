@@ -1,0 +1,72 @@
+[
+  {
+    "id": "bkg_8821",
+    "booking_code": "KRT-20261205-009",
+    "status": "PENDING_SOFT_HOLD",
+    "customer_name": "Budi Santoso",
+    "customer_phone": "6281234567890",
+    "occupation": "Karyawan Swasta",
+    "room_id": "rm_deluxe",
+    "room_name": "Deluxe",
+    "check_in_date": "2026-12-15",
+    "duration_months": 2,
+    "total_estimated_cost": 2540000,
+    "created_at": "2026-12-05T09:15:00Z"
+  },
+  {
+    "id": "bkg_8822",
+    "booking_code": "KRT-20261206-014",
+    "status": "PENDING_SOFT_HOLD",
+    "customer_name": "Fajar Nugroho",
+    "customer_phone": "6281344556677",
+    "occupation": "Karyawan BUMN",
+    "room_id": "rm_exclusive",
+    "room_name": "Exclusive",
+    "check_in_date": "2026-12-20",
+    "duration_months": 3,
+    "total_estimated_cost": 6450000,
+    "created_at": "2026-12-06T14:20:00Z"
+  },
+  {
+    "id": "bkg_8818",
+    "booking_code": "KRT-20261120-004",
+    "status": "APPROVED",
+    "customer_name": "Dina Novitasari",
+    "customer_phone": "6282299001122",
+    "occupation": "Tenaga Kesehatan",
+    "room_id": "rm_exclusive",
+    "room_name": "Exclusive",
+    "check_in_date": "2026-12-01",
+    "duration_months": 6,
+    "total_estimated_cost": 12000000,
+    "created_at": "2026-11-20T11:05:00Z"
+  },
+  {
+    "id": "bkg_8812",
+    "booking_code": "KRT-20261110-003",
+    "status": "COMPLETED",
+    "customer_name": "Rizky Hidayat",
+    "customer_phone": "6285211223344",
+    "occupation": "Engineer Operasional",
+    "room_id": "rm_deluxe",
+    "room_name": "Deluxe",
+    "check_in_date": "2026-05-01",
+    "duration_months": 6,
+    "total_estimated_cost": 7500000,
+    "created_at": "2026-04-28T08:40:00Z"
+  },
+  {
+    "id": "bkg_8809",
+    "booking_code": "KRT-20261102-001",
+    "status": "REJECTED",
+    "customer_name": "Hendra Wijaya",
+    "customer_phone": "6281188776655",
+    "occupation": "Staf Logistik",
+    "room_id": "rm_ekonomi",
+    "room_name": "Ekonomi",
+    "check_in_date": "2026-11-10",
+    "duration_months": 1,
+    "total_estimated_cost": 750000,
+    "created_at": "2026-11-02T16:10:00Z"
+  }
+]

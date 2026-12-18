@@ -1,0 +1,322 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "fa6b3e31-bb25-479f-80dc-b9f2db032b76",
+  "prevIds": ["d521c89a-6bec-48a3-b0b0-d305da2b066b"],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "addon_pricing_unit"],
+      "writes": [
+        "s|enum|public.addon_pricing_unit",
+        "n|enum|public.addon_pricing_unit",
+        "e|enum|public.addon_pricing_unit",
+        "n|type|public.addon_pricing_unit"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": ["column", "public", "booking_addons", "monthly_price"],
+      "writes": [
+        "s|col|public.booking_addons.monthly_price",
+        "n|col|public.booking_addons.monthly_price",
+        "s|col|public.booking_addons.unit_price",
+        "n|col|public.booking_addons.unit_price"
+      ],
+      "reads": ["n|tbl|public.booking_addons", "n|sch|public"]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": ["column", "public", "addons", "monthly_price"],
+      "writes": [
+        "s|col|public.addons.monthly_price",
+        "n|col|public.addons.monthly_price",
+        "s|col|public.addons.price",
+        "n|col|public.addons.price"
+      ],
+      "reads": ["n|tbl|public.addons", "n|sch|public"]
+    },
+    {
+      "statementType": "rename_constraint",
+      "statementTarget": ["table", "public", "addons"],
+      "writes": [
+        "s|ck|public.addons.addons_monthly_price_positive",
+        "n|ck|public.addons.addons_monthly_price_positive",
+        "n|con|public.addons.addons_monthly_price_positive",
+        "s|ck|public.addons.addons_price_positive",
+        "n|ck|public.addons.addons_price_positive",
+        "n|con|public.addons.addons_price_positive"
+      ],
+      "reads": ["n|tbl|public.addons", "n|sch|public", "e|col|public.addons.price"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "booking_addons", "pricing_unit"],
+      "writes": [
+        "s|col|public.booking_addons.pricing_unit",
+        "n|col|public.booking_addons.pricing_unit",
+        "e|col|public.booking_addons.pricing_unit"
+      ],
+      "reads": ["n|tbl|public.booking_addons", "n|sch|public", "n|enum|public.addon_pricing_unit"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "booking_addons", "quantity"],
+      "writes": [
+        "s|col|public.booking_addons.quantity",
+        "n|col|public.booking_addons.quantity",
+        "e|col|public.booking_addons.quantity"
+      ],
+      "reads": ["n|tbl|public.booking_addons", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "booking_addons", "billed_periods"],
+      "writes": [
+        "s|col|public.booking_addons.billed_periods",
+        "n|col|public.booking_addons.billed_periods",
+        "e|col|public.booking_addons.billed_periods"
+      ],
+      "reads": ["n|tbl|public.booking_addons", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "booking_addons", "amount"],
+      "writes": [
+        "s|col|public.booking_addons.amount",
+        "n|col|public.booking_addons.amount",
+        "e|col|public.booking_addons.amount"
+      ],
+      "reads": ["n|tbl|public.booking_addons", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "addons", "pricing_unit"],
+      "writes": [
+        "s|col|public.addons.pricing_unit",
+        "n|col|public.addons.pricing_unit",
+        "e|col|public.addons.pricing_unit"
+      ],
+      "reads": ["n|tbl|public.addons", "n|sch|public", "n|enum|public.addon_pricing_unit"]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": ["table", "public", "booking_addons"],
+      "writes": [
+        "s|ck|public.booking_addons.booking_addons_unit_price_positive",
+        "n|ck|public.booking_addons.booking_addons_unit_price_positive",
+        "e|ck|public.booking_addons.booking_addons_unit_price_positive",
+        "n|con|public.booking_addons.booking_addons_unit_price_positive"
+      ],
+      "reads": ["n|tbl|public.booking_addons", "n|sch|public", "n|col|public.booking_addons.unit_price"]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": ["table", "public", "booking_addons"],
+      "writes": [
+        "s|ck|public.booking_addons.booking_addons_quantity_positive",
+        "n|ck|public.booking_addons.booking_addons_quantity_positive",
+        "e|ck|public.booking_addons.booking_addons_quantity_positive",
+        "n|con|public.booking_addons.booking_addons_quantity_positive"
+      ],
+      "reads": ["n|tbl|public.booking_addons", "n|sch|public", "n|col|public.booking_addons.quantity"]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": ["table", "public", "booking_addons"],
+      "writes": [
+        "s|ck|public.booking_addons.booking_addons_billed_periods_positive",
+        "n|ck|public.booking_addons.booking_addons_billed_periods_positive",
+        "e|ck|public.booking_addons.booking_addons_billed_periods_positive",
+        "n|con|public.booking_addons.booking_addons_billed_periods_positive"
+      ],
+      "reads": ["n|tbl|public.booking_addons", "n|sch|public", "n|col|public.booking_addons.billed_periods"]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": ["table", "public", "booking_addons"],
+      "writes": [
+        "s|ck|public.booking_addons.booking_addons_amount_consistent",
+        "n|ck|public.booking_addons.booking_addons_amount_consistent",
+        "e|ck|public.booking_addons.booking_addons_amount_consistent",
+        "n|con|public.booking_addons.booking_addons_amount_consistent"
+      ],
+      "reads": [
+        "n|tbl|public.booking_addons",
+        "n|sch|public",
+        "n|col|public.booking_addons.unit_price",
+        "n|col|public.booking_addons.quantity",
+        "n|col|public.booking_addons.billed_periods",
+        "n|col|public.booking_addons.amount"
+      ]
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "addons"],
+      "writes": ["s|ck|public.addons.addons_price_positive"],
+      "reads": ["n|tbl|public.addons", "n|sch|public", "n|col|public.addons.price"],
+      "sqlHash": "2472c2881b245f8e"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"booking_addons\",\"monthly_price\"]",
+      "set": {
+        "name": "unit_price"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"addons\",\"monthly_price\"]",
+      "set": {
+        "name": "price"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "checks\u0000[\"public\",\"addons\",\"addons_monthly_price_positive\"]",
+      "set": {
+        "name": "addons_price_positive"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "addon_pricing_unit",
+        "values": ["MONTH", "DAY"],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_addons",
+        "name": "pricing_unit",
+        "type": "addon_pricing_unit",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_addons",
+        "name": "quantity",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_addons",
+        "name": "billed_periods",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_addons",
+        "name": "amount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "addons",
+        "name": "pricing_unit",
+        "type": "addon_pricing_unit",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'MONTH'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_addons",
+        "name": "booking_addons_unit_price_positive",
+        "value": "\"unit_price\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_addons",
+        "name": "booking_addons_quantity_positive",
+        "value": "\"quantity\" >= 1",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_addons",
+        "name": "booking_addons_billed_periods_positive",
+        "value": "\"billed_periods\" >= 1",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_addons",
+        "name": "booking_addons_amount_consistent",
+        "value": "\"unit_price\" * \"quantity\" * \"billed_periods\" = \"amount\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"addons\",\"addons_price_positive\"]",
+      "set": {
+        "value": "\"price\" > 0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "rm_ekonomi",
+    "name": "Ekonomi",
+    "monthly_price": 750000,
+    "total_units": 5,
+    "available_stock": 2,
+    "soft_held_units": 0,
+    "facilities": [
+      "Kipas angin",
+      "Spring bed",
+      "Lemari",
+      "Dapur umum",
+      "Kamar mandi umum",
+      "Listrik gratis",
+      "Air gratis",
+      "CCTV 24 jam",
+      "Parkiran",
+      "Lingkungan asri"
+    ],
+    "thumbnail_key": "rooms/ekonomi/thumbnail.webp",
+    "description": "Pilihan hemat untuk tinggal praktis dengan dapur umum serta listrik dan air sudah termasuk dalam tarif bulanan.",
+    "gallery_keys": [
+      "/images/kamar-ekonomi-interior.jpg",
+      "/images/eksterior-fasad-unit-teras-dua-lantai.jpg",
+      "/images/halaman-koridor-paving-kos-rindang.jpg"
+    ]
+  },
+  {
+    "id": "rm_deluxe",
+    "name": "Deluxe",
+    "monthly_price": 1250000,
+    "total_units": 26,
+    "available_stock": 2,
+    "soft_held_units": 0,
+    "facilities": [
+      "AC",
+      "WiFi gratis",
+      "Kamar mandi dalam",
+      "Spring bed",
+      "TV",
+      "TV kabel",
+      "Lemari",
+      "Air & Gas",
+      "Listrik token masing-masing",
+      "CCTV 24 jam",
+      "Parkiran",
+      "Lingkungan asri"
+    ],
+    "thumbnail_key": "rooms/deluxe/thumbnail.webp",
+    "description": "Favorit pekerja kantoran di Tarakan dengan AC, kamar mandi dalam, TV kabel, serta WiFi gratis untuk kerja harian yang nyaman.",
+    "gallery_keys": [
+      "/images/kamar-deluxe-interior.jpg",
+      "/images/eksterior-gedung-balkon-parkir-motor.jpg",
+      "/images/halaman-parkir-motor-gedung-dua-lantai.jpg"
+    ]
+  },
+  {
+    "id": "rm_exclusive",
+    "name": "Exclusive",
+    "monthly_price": 2000000,
+    "total_units": 15,
+    "available_stock": 2,
+    "soft_held_units": 0,
+    "facilities": [
+      "AC",
+      "WiFi gratis",
+      "Kamar mandi dalam",
+      "Spring bed",
+      "Smart TV",
+      "Kulkas 2 pintu",
+      "Dapur mini dan peralatan",
+      "Balkon belakang",
+      "Lemari",
+      "Rak barang",
+      "Air & Gas",
+      "Listrik token masing-masing",
+      "CCTV 24 jam",
+      "Parkiran",
+      "Lingkungan asri"
+    ],
+    "thumbnail_key": "rooms/exclusive/thumbnail.webp",
+    "description": "Studio pribadi lengkap dengan Smart TV, kulkas 2 pintu, dapur mini beserta peralatan, kamar mandi dalam, dan balkon belakang.",
+    "gallery_keys": [
+      "/images/kamar-exclusive-interior.jpg",
+      "/images/kamar-exclusive-balkon-belakang.jpg",
+      "/images/kamar-exclusive-dapur-mini.jpg",
+      "/images/fasad-utama-kompleks-kos-rindang.jpg",
+      "/images/area-parkir-dan-gedung-tiga-lantai.jpg"
+    ]
+  }
+]

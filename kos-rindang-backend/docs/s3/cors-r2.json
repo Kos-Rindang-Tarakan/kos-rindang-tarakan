@@ -1,0 +1,9 @@
+[
+  {
+    "AllowedOrigins": ["https://kosrindangtarakan.web.id", "https://www.kosrindangtarakan.web.id"],
+    "AllowedMethods": ["GET", "HEAD", "POST", "PUT"],
+    "AllowedHeaders": ["Content-Type"],
+    "ExposeHeaders": ["ETag", "Content-Length", "Content-Type"],
+    "MaxAgeSeconds": 86400
+  }
+]

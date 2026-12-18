@@ -1,0 +1,21 @@
+{
+  "label2id": {
+    "Negatif": 0,
+    "Positif": 1
+  },
+  "id2label": {
+    "0": "Negatif",
+    "1": "Positif"
+  },
+  "source_tag": "[DATA_DUMMY]",
+  "split_ratio": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total_samples": 800,
+  "class_distribution": {
+    "Positif": 520,
+    "Negatif": 280
+  }
+}

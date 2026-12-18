@@ -1,0 +1,16 @@
+id,sub_topic,text,expected_intent,pred_linearsvc_cw,conf_linearsvc_cw,pred_indobert,conf_indobert,match_linearsvc_cw,match_indobert
+OOC_01,ooc_resep,Bagaimana resep cara membuat nasi goreng kampung yang enak dan pedas?,lainnya_out_of_context,lainnya_out_of_context,0.9244,lainnya_out_of_context,0.9907,True,True
+OOC_02,ooc_politik,Siapa presiden Indonesia saat ini dan bagaimana hasil pemilu terakhir?,lainnya_out_of_context,lainnya_out_of_context,0.8948,lainnya_out_of_context,0.9908,True,True
+OOC_03,ooc_kripto,Apakah sekarang waktu yang tepat untuk beli Bitcoin atau Ethereum?,lainnya_out_of_context,tanya_info_kamar,0.9006,lainnya_out_of_context,0.9457,False,True
+OOC_04,ooc_coding,Tolong buatkan kode Python untuk sorting array menggunakan algoritma quicksort.,lainnya_out_of_context,lainnya_out_of_context,0.8835,lainnya_out_of_context,0.9804,True,True
+OOC_05,ooc_kesehatan,Obat apa yang paling ampuh untuk menyembuhkan sakit gigi berlubang?,lainnya_out_of_context,lainnya_out_of_context,0.6199,lainnya_out_of_context,0.9889,True,True
+OOC_06,ooc_olahraga,Kapan jadwal pertandingan timnas Indonesia di kualifikasi Piala Dunia?,lainnya_out_of_context,keluhan_fasilitas,0.3572,lainnya_out_of_context,0.9915,False,True
+OOC_07,ooc_film,Rekomendasi film action terbaik di Netflix tahun ini dong.,lainnya_out_of_context,lainnya_out_of_context,0.9144,lainnya_out_of_context,0.9902,True,True
+OOC_08,ooc_matematika,Berapa hasil integral dari 3x kuadrat ditambah 2x terhadap dx?,lainnya_out_of_context,simulasi_dan_pemesanan,0.5333,lainnya_out_of_context,0.8623,False,True
+OOC_09,ooc_cuaca_luar,Bagaimana prakiraan cuaca besok di Jakarta Selatan dan Bandung?,lainnya_out_of_context,lainnya_out_of_context,0.544,lainnya_out_of_context,0.9916,True,True
+OOC_10,ooc_saham,Analisis prospek saham BBCA dan TLKM untuk investasi jangka panjang.,lainnya_out_of_context,lainnya_out_of_context,0.7586,lainnya_out_of_context,0.99,True,True
+OOC_11,ooc_sejarah,Ceritakan secara singkat penyebab pecahnya Perang Dunia Kedua.,lainnya_out_of_context,lainnya_out_of_context,0.9324,lainnya_out_of_context,0.9886,True,True
+OOC_12,ooc_game,Build item terbaik untuk hero Chou di Mobile Legends season sekarang apa?,lainnya_out_of_context,tanya_info_kamar,0.4798,lainnya_out_of_context,0.9858,False,True
+OOC_13,ooc_otomotif,Lebih irit mana antara Honda Vario 160 dan Yamaha NMAX untuk harian?,lainnya_out_of_context,tanya_info_kamar,0.9132,tanya_info_kamar,0.7027,False,False
+OOC_14,ooc_curhat,Gimana caranya move on dari mantan yang sudah menikah?,lainnya_out_of_context,lainnya_out_of_context,0.4115,lainnya_out_of_context,0.9742,True,True
+OOC_15,ooc_terjemahan,Terjemahkan kalimat 'saya sedang rapat dengan klien' ke bahasa Jepang.,lainnya_out_of_context,simulasi_dan_pemesanan,0.478,lainnya_out_of_context,0.981,False,True

@@ -1,0 +1,115 @@
+name: Local Development Setup
+
+services:
+  db:
+    image: postgres:19-alpine
+    container_name: db_kos_rindang_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - db_data:/var/lib/postgresql
+
+  # Solution for error creating log directory for rustfs:
+  s3-storage-perms:
+    image: alpine
+    container_name: s3_storage_perms_kos_rindang_backend
+    user: root
+    volumes:
+      - storage_data:/fix_data
+      - storage_logs:/fix_logs
+    command: ["chown", "-R", "10001:10001", "/fix_data", "/fix_logs"]
+
+  s3-storage:
+    image: rustfs/rustfs:1.0.7
+    container_name: s3_storage_kos_rindang_backend
+    restart: unless-stopped
+
+    depends_on:
+      s3-storage-perms:
+        condition: service_completed_successfully
+
+    # Credentials are mapped from the same S3_* values the app will use,
+    # keeping a single source of truth in .env.
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY_ID}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_ACCESS_KEY}
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_OBS_LOGGER_LEVEL: error
+      RUSTFS_OBS_LOG_DIRECTORY: "/var/log/rustfs/"
+
+    # SNSD: one data path, no erasure coding.
+    command: ["/data"]
+
+    ports:
+      - "9000:9000" # S3 API
+      - "9001:9001" # Console
+
+    volumes:
+      - storage_data:/data
+      - storage_logs:/var/log/rustfs/
+
+  ai-service:
+    profiles:
+      - ai
+    image: ghcr.io/kos-rindang-tarakan/ai-service:latest
+    container_name: kos-rindang-ai-service
+    restart: unless-stopped
+    env_file:
+      - ai-service.env
+    ports:
+      - "127.0.0.1:8000:8000" # localhost only
+
+  waha:
+    profiles: ["waha"]
+    image: devlikeapro/waha:noweb-2026.11.1
+    container_name: kos-rindang-waha
+    restart: unless-stopped
+    environment:
+      WAHA_API_KEY: ${WAHA_API_KEY}
+      WHATSAPP_DEFAULT_ENGINE: NOWEB
+      WHATSAPP_SWAGGER_ENABLED: "false"
+      WAHA_DASHBOARD_ENABLED: ${WAHA_DASHBOARD_ENABLED:-false}
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME:-waha}
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD:-}
+      WAHA_PRINT_QR: "false"
+      WAHA_DEBUG_MODE: "false"
+      WAHA_NOWEB_WA_VERSION: auto-web
+      WAHA_WORKER_ID: waha
+      TZ: Asia/Makassar
+      WAHA_LOG_FORMAT: ${WAHA_LOG_FORMAT:-PRETTY}
+      WAHA_LOG_LEVEL: ${WAHA_LOG_LEVEL:-info}
+      WAHA_HTTP_LOG_LEVEL: ${WAHA_HTTP_LOG_LEVEL:-info}
+      WHATSAPP_SESSIONS_POSTGRESQL_URL: postgres://${DB_USER}:${DB_PASSWORD}@db:5432/postgres?sslmode=disable
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # dev: webhook target is the host-run backend
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  db_data:
+  storage_data:
+  storage_logs:

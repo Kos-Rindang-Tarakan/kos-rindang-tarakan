@@ -1,0 +1,147 @@
+name: Build and Publish to GHCR
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*.*.*"
+
+    paths-ignore:
+      - README.md
+      - AGENTS.md
+      - docs/**
+      - docker-compose*
+
+  pull_request:
+    paths-ignore:
+      - README.md
+      - AGENTS.md
+      - docs/**
+      - docker-compose*
+
+env:
+  IMAGE_NAME: ghcr.io/kos-rindang-tarakan/kos-rindang-backend
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19-alpine
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_pass
+          POSTGRES_DB: ci_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci_user -d ci_db"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    # Dummy CI-only values: satisfy config validation; no real secrets.
+    env:
+      NODE_ENV: test
+      PORT: "3001"
+      COOKIE_SECRET: ci-cookie-secret-at-least-32-chars-long
+      BETTER_AUTH_SECRET: ci-better-auth-secret-32-chars-min
+      BETTER_AUTH_URL: http://localhost:3001
+      ADMIN_PASSWORD: ci-admin-password
+      ADMIN_NAME: CI Admin
+      ADMIN_EMAIL: ci-admin@example.com
+      ADMIN_WHATSAPP_NUMBER: "6281234567890"
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_USER: ci_user
+      DB_PASSWORD: ci_pass
+      DB_NAME: ci_db
+      DB_URL: postgres://ci_user:ci_pass@127.0.0.1:5432/ci_db
+      S3_ENDPOINT: http://127.0.0.1:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: ci-bucket
+      S3_ACCESS_KEY_ID: ci-access-key
+      S3_SECRET_ACCESS_KEY: ci-secret-key
+      S3_PUBLIC_BASE_URL: http://127.0.0.1:9000/ci-bucket
+      AI_SERVICE_URL: http://ai.test
+      WAHA_BASE_URL: http://127.0.0.1:3000
+      WAHA_API_KEY: ci-waha-api-key
+      WHATSAPP_WEBHOOK_URL: http://host.docker.internal:3001/api/v1/webhook/whatsapp
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: kos-rindang-backend:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Run migrations
+        run: |
+          docker run --rm --network host -e NODE_ENV -e PORT -e COOKIE_SECRET -e BETTER_AUTH_SECRET -e BETTER_AUTH_URL -e ADMIN_PASSWORD -e ADMIN_WHATSAPP_NUMBER -e ADMIN_EMAIL -e ADMIN_NAME -e DB_HOST -e DB_PORT -e DB_USER -e DB_PASSWORD -e DB_NAME -e DB_URL -e S3_ENDPOINT -e S3_REGION -e S3_BUCKET -e S3_ACCESS_KEY_ID -e S3_SECRET_ACCESS_KEY -e S3_PUBLIC_BASE_URL -e AI_SERVICE_URL -e WAHA_BASE_URL -e WAHA_API_KEY -e WHATSAPP_WEBHOOK_URL kos-rindang-backend:ci bun dist/migrate.js
+
+      - name: Boot app and check health
+        run: |
+          docker run -d --network host --name app -e NODE_ENV -e PORT -e COOKIE_SECRET -e BETTER_AUTH_SECRET -e BETTER_AUTH_URL -e ADMIN_PASSWORD -e ADMIN_WHATSAPP_NUMBER -e ADMIN_NAME -e ADMIN_EMAIL -e DB_HOST -e DB_PORT -e DB_USER -e DB_PASSWORD -e DB_NAME -e DB_URL -e S3_ENDPOINT -e S3_REGION -e S3_BUCKET -e S3_ACCESS_KEY_ID -e S3_SECRET_ACCESS_KEY -e S3_PUBLIC_BASE_URL -e AI_SERVICE_URL -e WAHA_BASE_URL -e WAHA_API_KEY -e WHATSAPP_WEBHOOK_URL kos-rindang-backend:ci
+
+          for i in $(seq 1 15); do
+            if curl -fs http://127.0.0.1:3001/api/v1/health; then
+              echo "health OK"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "health check failed"
+          exit 1
+
+      - name: Dump app logs on failure
+        if: failure()
+        run: docker logs app || true
+
+  publish:
+    name: Build and push to GHCR
+    needs: smoke
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata (tags, labels)
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          flavor: latest=auto
+          tags: |
+            type=sha,prefix=sha-,format=short
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

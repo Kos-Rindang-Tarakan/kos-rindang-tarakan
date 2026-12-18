@@ -1,0 +1,32 @@
+[
+  {
+    "booking_code": "KRT-20261205-009",
+    "status": "PENDING_SOFT_HOLD",
+    "room_name": "Deluxe",
+    "customer_name": "Budi Santoso",
+    "check_in_date": "2026-12-15",
+    "duration_months": 2,
+    "total_estimated_cost": 2540000,
+    "can_submit_review": false
+  },
+  {
+    "booking_code": "KRT-20261120-004",
+    "status": "APPROVED",
+    "room_name": "Exclusive",
+    "customer_name": "Dina Novitasari",
+    "check_in_date": "2026-12-01",
+    "duration_months": 6,
+    "total_estimated_cost": 12000000,
+    "can_submit_review": false
+  },
+  {
+    "booking_code": "KRT-20261110-003",
+    "status": "COMPLETED",
+    "room_name": "Deluxe",
+    "customer_name": "Rizky Hidayat",
+    "check_in_date": "2026-05-01",
+    "duration_months": 6,
+    "total_estimated_cost": 7500000,
+    "can_submit_review": true
+  }
+]

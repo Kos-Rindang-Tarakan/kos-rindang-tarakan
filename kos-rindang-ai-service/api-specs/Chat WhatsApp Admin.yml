@@ -1,0 +1,90 @@
+info:
+  name: Chat WhatsApp Admin
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/ai/chat/whatsapp"
+  body:
+    type: json
+    data: |-
+      {
+        "message": "Stok kamar yang kosong ada berapa?",
+        // Opsional: data real-time bebas format (teks / JSON string) dari Backend Express, maks. 8000 karakter
+        // Contoh: response GET /admin/analytics/kpi atau GET /rooms yang di-JSON.stringify()
+        "information": "{\"total_rooms\": 46, \"occupied_rooms\": 41, \"available_rooms\": 5, \"rooms\": [{\"name\": \"Ekonomi\", \"available_stock\": 1, \"soft_held_units\": 0}, {\"name\": \"Deluxe\", \"available_stock\": 3, \"soft_held_units\": 1}, {\"name\": \"Exclusive\", \"available_stock\": 1, \"soft_held_units\": 0}], \"pending_bookings_count\": 2, \"open_tickets_count\": 1}"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: "200"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/chat/whatsapp"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Stok kamar yang kosong ada berapa?",
+            "information": "{\"total_rooms\": 46, \"occupied_rooms\": 41, \"available_rooms\": 5, \"rooms\": [{\"name\": \"Ekonomi\", \"available_stock\": 1, \"soft_held_units\": 0}, {\"name\": \"Deluxe\", \"available_stock\": 3, \"soft_held_units\": 1}, {\"name\": \"Exclusive\", \"available_stock\": 1, \"soft_held_units\": 0}], \"pending_bookings_count\": 2, \"open_tickets_count\": 1}"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: uvicorn
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "reply": "Berdasarkan data real-time sistem, saat ini stok kamar kosong total *5 unit*, rinciannya:\n\n- *Ekonomi*: 1 kamar kosong\n- *Deluxe*: 3 kamar kosong + 1 unit soft-hold\n- *Exclusive*: 1 kamar kosong\n\nSelain itu, terdata *2 booking pending* dan *1 tiket keluhan* yang masih terbuka.\n\nJika ingin detail lebih lanjut (nama kamar spesifik, status booking, dsb.), silakan cek langsung di Panel Admin https://kosrindangtarakan.web.id ya.",
+            "llm_provider": "agnes_ai_api",
+            "retrieved_doc_ids": [
+              "ADM-ROOM-TP003",
+              "ADM-PROFIL-001",
+              "ADM-ROOM-TP002"
+            ],
+            "latency_ms": 6548.29
+          }
+  - name: "200 (tanpa information)"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/chat/whatsapp"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Stok kamar yang kosong ada berapa?"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: uvicorn
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "reply": "Maaf, saya belum menerima data stok kamar terbaru dari sistem karena backend tidak mengirimkan data real-time saat ini. Silakan cek langsung ketersediaan kamar kosong di Panel Admin: https://kosrindangtarakan.web.id ya.",
+            "llm_provider": "agnes_ai_api",
+            "retrieved_doc_ids": [
+              "ADM-ROOM-TP003",
+              "ADM-PROFIL-001",
+              "ADM-ROOM-TP002"
+            ],
+            "latency_ms": 1704.29
+          }

@@ -1,0 +1,361 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "11241fe2-644f-42c8-a8e0-daf90fe79fd7",
+  "prevIds": ["fa6b3e31-bb25-479f-80dc-b9f2db032b76"],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "room_unit_status"],
+      "writes": [
+        "s|enum|public.room_unit_status",
+        "n|enum|public.room_unit_status",
+        "e|enum|public.room_unit_status",
+        "n|type|public.room_unit_status"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "room_units"],
+      "writes": [
+        "s|tbl|public.room_units",
+        "n|tbl|public.room_units",
+        "e|tbl|public.room_units",
+        "n|rel|public.room_units",
+        "n|type|public.room_units",
+        "n|rel|public.room_units_pkey"
+      ],
+      "reads": ["n|sch|public", "n|enum|public.room_unit_status"]
+    },
+    {
+      "statementType": "drop_check",
+      "statementTarget": ["table", "public", "rooms"],
+      "writes": [
+        "s|ck|public.rooms.rooms_total_units_nonnegative",
+        "n|ck|public.rooms.rooms_total_units_nonnegative",
+        "e|ck|public.rooms.rooms_total_units_nonnegative",
+        "n|con|public.rooms.rooms_total_units_nonnegative"
+      ],
+      "reads": ["n|tbl|public.rooms", "n|sch|public", "e|col|public.rooms.total_units"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "bookings", "assigned_unit_id"],
+      "writes": [
+        "s|col|public.bookings.assigned_unit_id",
+        "n|col|public.bookings.assigned_unit_id",
+        "e|col|public.bookings.assigned_unit_id"
+      ],
+      "reads": ["n|tbl|public.bookings", "n|sch|public"]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": ["column", "public", "rooms", "total_units"],
+      "writes": ["s|col|public.rooms.total_units", "n|col|public.rooms.total_units", "e|col|public.rooms.total_units"],
+      "reads": ["n|tbl|public.rooms", "n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "room_units", "room_units_room_id_code_idx"],
+      "writes": [
+        "s|idx|public.room_units_room_id_code_idx",
+        "n|idx|public.room_units_room_id_code_idx",
+        "e|idx|public.room_units_room_id_code_idx",
+        "n|rel|public.room_units_room_id_code_idx"
+      ],
+      "reads": [
+        "n|tbl|public.room_units",
+        "n|sch|public",
+        "n|col|public.room_units.room_id",
+        "n|col|public.room_units.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "room_units", "room_units_room_id_idx"],
+      "writes": [
+        "s|idx|public.room_units_room_id_idx",
+        "n|idx|public.room_units_room_id_idx",
+        "e|idx|public.room_units_room_id_idx",
+        "n|rel|public.room_units_room_id_idx"
+      ],
+      "reads": ["n|tbl|public.room_units", "n|sch|public", "n|col|public.room_units.room_id"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "bookings"],
+      "writes": [
+        "s|fk|public.bookings.bookings_assigned_unit_id_room_units_id_fkey",
+        "n|fk|public.bookings.bookings_assigned_unit_id_room_units_id_fkey",
+        "e|fk|public.bookings.bookings_assigned_unit_id_room_units_id_fkey",
+        "n|con|public.bookings.bookings_assigned_unit_id_room_units_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bookings",
+        "n|sch|public",
+        "n|tbl|public.room_units",
+        "n|sch|public",
+        "n|col|public.bookings.assigned_unit_id",
+        "n|col|public.room_units.id",
+        "e|uniqueness|public.room_units.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "room_units"],
+      "writes": [
+        "s|fk|public.room_units.room_units_room_id_rooms_id_fkey",
+        "n|fk|public.room_units.room_units_room_id_rooms_id_fkey",
+        "e|fk|public.room_units.room_units_room_id_rooms_id_fkey",
+        "n|con|public.room_units.room_units_room_id_rooms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.room_units",
+        "n|sch|public",
+        "n|tbl|public.rooms",
+        "n|sch|public",
+        "n|col|public.room_units.room_id",
+        "n|col|public.rooms.id",
+        "e|uniqueness|public.rooms.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "room_units",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "room_unit_status",
+        "values": ["ACTIVE", "INACTIVE"],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "assigned_unit_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "room_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "status",
+        "type": "room_unit_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'ACTIVE'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "room_units_room_id_code_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "room_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "room_units_room_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "room_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "bookings_assigned_unit_id_room_units_id_fkey",
+        "nameExplicit": false,
+        "columns": ["assigned_unit_id"],
+        "schemaTo": "public",
+        "tableTo": "room_units",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "room_units_room_id_rooms_id_fkey",
+        "nameExplicit": false,
+        "columns": ["room_id"],
+        "schemaTo": "public",
+        "tableTo": "rooms",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "room_units",
+        "name": "room_units_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"rooms\",\"total_units\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"rooms\",\"rooms_total_units_nonnegative\"]"
+    }
+  ]
+}

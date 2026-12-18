@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# commit-msg: enforce Conventional Commits (commitlint + config-conventional).
+# --bun forces Bun as the runtime so contributors don't need Node installed.
+set -euo pipefail
+
+bunx --bun commitlint --edit "$1"

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "addon_extra_bed",
+    "name": "Extra Bed",
+    "price": 20000,
+    "pricing_unit": "DAY"
+  },
+  {
+    "id": "addon_laundry",
+    "name": "Laundry Bulanan (Max 20kg)",
+    "price": 150000,
+    "pricing_unit": "MONTH"
+  },
+  {
+    "id": "addon_cleaning",
+    "name": "Kebersihan Kamar (2x/Bulan)",
+    "price": 100000,
+    "pricing_unit": "MONTH"
+  },
+  {
+    "id": "addon_parkir_mobil",
+    "name": "Slot Parkir Mobil Bulanan",
+    "price": 200000,
+    "pricing_unit": "MONTH"
+  }
+]

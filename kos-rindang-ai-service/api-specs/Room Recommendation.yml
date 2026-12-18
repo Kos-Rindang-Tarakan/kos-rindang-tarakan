@@ -1,0 +1,107 @@
+info:
+  name: Room Recommendation
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/ai/recommend"
+  body:
+    type: json
+    data: |-
+      {
+        // Mahasiswa | Pekerja kantoran | Pekerja lapangan/ritel | Wirausaha/Freelance
+        "occupation_category": "Pekerja kantoran",
+        // Laki-laki | Perempuan
+        "gender": "Perempuan",
+        // Fasilitas | Harga | Keamanan | Kebersihan/lingkungan | Lokasi dekat tempat kerja
+        "main_reason": "Lokasi dekat tempat kerja",
+        // Air panas | Dapur bersama | Mesin cuci/laundry | Parkir lebih luas | Ruang kerja bersama | Tidak ada | WiFi lebih cepat
+        "desired_extra_facility": "WiFi lebih cepat",
+        // 15-80 (rentang data latih 21-40, di luar itu muncul warnings)
+        "age": 29,
+        // 0-100 km (rentang data latih 0,9-9,0, di luar itu muncul warnings)
+        "distance_to_work_km": 2.0
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: "200"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/recommend"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "occupation_category": "Pekerja kantoran",
+            "gender": "Perempuan",
+            "main_reason": "Lokasi dekat tempat kerja",
+            "desired_extra_facility": "WiFi lebih cepat",
+            "age": 29,
+            "distance_to_work_km": 2.0
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: uvicorn
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "recommended_type": "Exclusive",
+            "room_types": ["Exclusive"],
+            "probabilities": {
+              "Exclusive": 0.7042,
+              "Standar": 0.2958
+            },
+            "warnings": [],
+            "latency_ms": 5.3
+          }
+  - name: "200 (Standar + warnings)"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/recommend"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "occupation_category": "Mahasiswa",
+            "gender": "Laki-laki",
+            "main_reason": "Harga",
+            "desired_extra_facility": "Tidak ada",
+            "age": 45,
+            "distance_to_work_km": 3
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "recommended_type": "Standar",
+            "room_types": ["Ekonomi", "Deluxe"],
+            "probabilities": {
+              "Exclusive": 0.0671,
+              "Standar": 0.9329
+            },
+            "warnings": [
+              "Usia 45 di luar rentang data latih (21-40), hasil kurang dapat diandalkan."
+            ],
+            "latency_ms": 4.8
+          }

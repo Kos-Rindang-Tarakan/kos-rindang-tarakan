@@ -1,0 +1,42 @@
+[
+  {
+    "id": "gmap-review-1",
+    "authorName": "Elma Seplidarwati",
+    "avatarUrl": "/images/reviews/review-elma.png",
+    "initials": "ES",
+    "rating": 5,
+    "publishedAtLabel": "sebulan lalu",
+    "quote": "kosnyaa nyamann ditempati untuk waktu yang lama, kosnya ademm gak panas, rapih dan bersih, lingkungan amann. ada kompor dan alat masakkk❤️🫶🏻 TERBAIK SE TARAKANNN!",
+    "reviewUrl": "https://maps.app.goo.gl/tuHPaW6QK54J8dQv5"
+  },
+  {
+    "id": "gmap-review-2",
+    "authorName": "heri wibawa",
+    "avatarUrl": "/images/reviews/review-heri.png",
+    "initials": "HW",
+    "rating": 5,
+    "publishedAtLabel": "6 bulan lalu",
+    "quote": "Enak sih kerasan aja gak berisik aman dan cepat penuh makanya kadang gak sempet di cat dah diisi penghuni baru😀\nBapak kost nya baik dan tiap hari ada tim yg bersih2 lingkungannya, foto Google dah mewakili sih real itu",
+    "reviewUrl": "https://maps.app.goo.gl/YNFQYEpHpcR2CTAr5"
+  },
+  {
+    "id": "gmap-review-3",
+    "authorName": "Anggi Ananda",
+    "avatarUrl": "/images/reviews/review-anggi.png",
+    "initials": "AA",
+    "rating": 5,
+    "publishedAtLabel": "sebulan lalu",
+    "quote": "Kosnya bagus dan bersih, fasilitas lengkap dan harganya murah, lingkungannya juga tenang dan asri\nIbu dan bapak kosnya sangat baik dan ramah😁😁😁",
+    "reviewUrl": "https://maps.app.goo.gl/g41TottBAiUuRxQb7"
+  },
+  {
+    "id": "gmap-review-4",
+    "authorName": "Matcha Latte",
+    "avatarUrl": "/images/reviews/review-matcha.png",
+    "initials": "ML",
+    "rating": 5,
+    "publishedAtLabel": "6 hari lalu",
+    "quote": "Kosnya nyaman, bersih, fasilitas lengkap serta lingkungannya aman, nyaman dan tenangg👍🏻",
+    "reviewUrl": "https://maps.app.goo.gl/2iKFvJiA974iNXQH9"
+  }
+]

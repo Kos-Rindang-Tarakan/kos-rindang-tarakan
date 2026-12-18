@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rindang-950: #051e15;
+  --color-rindang-900: #093022;
+  --color-rindang-800: #114d37;
+  --color-rindang-700: #1b6b4e;
+  --color-rindang-100: #e9f4ef;
+  --color-rindang-50: #f7faf8;
+
+  --color-coklat-muda: #c49a6c;
+  --color-coklat-hover: #b38656;
+  --color-coklat-emas: #dfbb82;
+  --color-coklat-tua: #8f6632;
+  --color-coklat-soft: #faf5ee;
+
+  --color-ink: #14241e;
+  --color-ink-muted: #50635b;
+
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 10px 30px -10px rgba(9, 48, 34, 0.1);
+  --shadow-pill: 0 14px 36px -8px rgba(5, 30, 21, 0.32);
+}
+
+.btn-shiny-brown {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-coklat-muda);
+  color: #ffffff;
+  transition:
+    background-color 200ms ease,
+    transform 150ms ease;
+}
+
+.btn-shiny-brown:hover:not(:disabled) {
+  background-color: var(--color-coklat-hover);
+}
+
+.btn-shiny-brown::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: linear-gradient(
+    45deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 75%,
+    transparent 100%
+  );
+  background-size:
+    250% 250%,
+    100% 100%;
+  background-position:
+    200% 0,
+    0 0;
+  background-repeat: no-repeat;
+  transition: background-position 0s ease;
+  pointer-events: none;
+}
+
+.btn-shiny-brown:hover:not(:disabled)::before {
+  background-position:
+    -100% 0,
+    0 0;
+  transition-duration: 1500ms;
+}
+
+.hero-wave-clip {
+  clip-path: url(#heroWaveMask);
+  -webkit-clip-path: url(#heroWaveMask);
+}
+
+.hero-photo-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 48, 34, 0.14) 0%,
+    rgba(9, 48, 34, 0) 30%,
+    rgba(9, 48, 34, 0.08) 72%,
+    rgba(9, 48, 34, 0.36) 100%
+  );
+}
+
+@keyframes heroMaskRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 112%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroPillRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroPhotoSettle {
+  from {
+    opacity: 0.85;
+    transform: scale(1.07);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroBadgePop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroGoldShimmer {
+  0%,
+  58% {
+    background-position: 120% 50%;
+  }
+  88%,
+  100% {
+    background-position: -40% 50%;
+  }
+}
+
+@keyframes heroRibbonBreathe {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.012);
+  }
+}
+
+@keyframes heroGlassBreathe {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .hero-mask-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .hero-mask-rise {
+    display: block;
+    animation: heroMaskRise 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-fade-rise {
+    animation: heroFadeRise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-pill-rise {
+    animation: heroPillRise 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-photo-settle {
+    animation: heroPhotoSettle 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-badge-pop {
+    animation: heroBadgePop 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .hero-gold-shimmer {
+    display: block;
+    color: var(--color-coklat-emas);
+    animation: heroMaskRise 820ms cubic-bezier(0.16, 1, 0.3, 1) 230ms both;
+  }
+
+  @supports (-webkit-background-clip: text) or (background-clip: text) {
+    .hero-gold-shimmer {
+      background-image: linear-gradient(
+        110deg,
+        var(--color-coklat-emas) 0%,
+        var(--color-coklat-emas) 38%,
+        #f7e5c2 50%,
+        var(--color-coklat-emas) 62%,
+        var(--color-coklat-emas) 100%
+      );
+      background-size: 260% 100%;
+      background-position: 120% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation:
+        heroMaskRise 820ms cubic-bezier(0.16, 1, 0.3, 1) 230ms both,
+        heroGoldShimmer 6.2s ease-in-out 1.3s infinite;
+    }
+  }
+
+  .hero-ribbon-breathe {
+    transform-origin: right center;
+    animation: heroRibbonBreathe 9s ease-in-out infinite;
+  }
+
+  .hero-glass-breathe {
+    animation: heroGlassBreathe 9s ease-in-out 1.2s infinite;
+  }
+}
+
+@keyframes chatTriggerBounce {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+  14% {
+    transform: translateY(-9px);
+  }
+  28% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+}
+
+.chat-trigger-bounce {
+  animation: chatTriggerBounce 2.2s cubic-bezier(0.36, 0.07, 0.19, 0.97)
+    infinite;
+}
+
+.chat-trigger-bounce:hover {
+  animation-play-state: paused;
+}
+
+@keyframes drawerFromLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-drawer-from-left {
+  animation: drawerFromLeft 200ms ease-out;
+}
+
+.animate-drawer-backdrop {
+  animation: drawerBackdropIn 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mask-rise,
+  .hero-fade-rise,
+  .hero-pill-rise,
+  .hero-photo-settle,
+  .hero-badge-pop,
+  .hero-ribbon-breathe,
+  .hero-glass-breathe,
+  .chat-trigger-bounce,
+  .animate-drawer-from-left,
+  .animate-drawer-backdrop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-gold-shimmer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    color: var(--color-coklat-emas);
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+  }
+}

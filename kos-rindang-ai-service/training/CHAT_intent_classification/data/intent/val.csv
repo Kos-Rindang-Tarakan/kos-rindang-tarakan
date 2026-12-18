@@ -1,0 +1,133 @@
+id,text,intent,label_id,sub_topic,source_tag,is_synthetic
+INT_0569,"Min mau tanya, smart TV di kamar X01 layarnya gelap dan remote tidak berfungsi.",keluhan_fasilitas,2,keluhan_elektronik,[DATA_DUMMY],True
+INT_0711,"kak, bisa jelaskan perbedaan harga dan fasilitas antara ekonomi, deluxe, dan exclusive makasih kak",tanya_info_kamar,0,perbandingan,[DATA_DUMMY],True
+INT_0879,"Halo Kos Rindang, untuk listrik di Ekonomi pakai token sendiri atau sudah gratis makasih kak",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0110,Lampu kamar X11 mati dan stopkontak di dekat meja tidak nyala.,keluhan_fasilitas,2,keluhan_listrik,[DATA_DUMMY],True
+INT_0512,"min mau tanya, air di kamar mandi kamar x08 mati tidak mengalir sejak kemarin sore kak",keluhan_fasilitas,2,keluhan_air,[DATA_DUMMY],True
+INT_0347,"Selamat pagi admin, gas di dapur mini kamar X04 habis sudah 2 hari ini, bisa minta tolong diganti kak",keluhan_fasilitas,2,keluhan_gas,[DATA_DUMMY],True
+INT_0113,"Selamat pagi admin, meteran token listrik kamar X01 bunyi terus padahal baru diisi.",keluhan_fasilitas,2,keluhan_listrik,[DATA_DUMMY],True
+INT_0717,"assalamualaikum, dapur umum di bawah kotor banget dan tempat sampahnya penuh belum diangkut kak",keluhan_fasilitas,2,keluhan_kebersihan,[DATA_DUMMY],True
+INT_0330,Di tipe Ekonomi apakah sudah tersedia CCTV 24 jam terima kasih,tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0681,"Selamat pagi admin, WiFi di lantai kamar X08 mati total sejak kemarin sore, susah buat kerja WFH tolong dibantu",keluhan_fasilitas,2,keluhan_wifi,[DATA_DUMMY],True
+INT_0289,Lokasi Kos Rindang Tarakan dekat dengan area perkantoran tidak makasih kak,tanya_info_kamar,0,lokasi_aturan,[DATA_DUMMY],True
+INT_0098,"Saya mau perpanjang sewa Deluxe untuk 6 bulan lagi, prosedurnya bagaimana makasih kak",simulasi_dan_pemesanan,1,perpanjangan,[DATA_DUMMY],True
+INT_0856,"Halo min, bedanya fasilitas tipe Deluxe dan Exclusive apa saja kak?",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0657,"Selamat siang kak, kipas angin di kamar X04 macet tidak mau berputar min",keluhan_fasilitas,2,keluhan_elektronik,[DATA_DUMMY],True
+INT_0692,untuk tipe ekonomi tarif per bulannya sudah termasuk listrik dan air belum ya min,tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0845,"Status booking saya masih pending, kapan bisa di-approve admin?",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0153,"selamat pagi admin, fasilitas apa saja yang didapat kalau sewa deluxe terima kasih",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0018,"Min mau tanya, saya ingin pesan 1 unit tipe Ekonomi untuk setengah tahun, bisa langsung dibooking sekarang?",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0380,"Permisi kak, saya ingin pesan 1 unit kamar Ekonomi untuk 2 bulan, bisa langsung dibooking sekarang ya min",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0584,"Halo Kos Rindang, stok kamar kosong yang tersedia sekarang tipe apa saja kak?",tanya_info_kamar,0,ketersediaan,[DATA_DUMMY],True
+INT_0603,"Halo min, di kamar Deluxe apakah sudah tersedia parkiran motor terima kasih",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0587,"Selamat pagi admin, lebih worth it pilih kamar Ekonomi atau Deluxe untuk pekerja kantoran?",tanya_info_kamar,0,perbandingan,[DATA_DUMMY],True
+INT_0305,Menurut kamu bagaimana kebijakan pajak pemerintah tahun ini min?,lainnya_out_of_context,3,ooc_politik,[DATA_DUMMY],True
+INT_0753,"Permisi kak, apakah perlu bayar DP dulu saat booking Deluxe mohon infonya",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0602,"Selamat siang kak, stok kmr kosong yang tersedia sekarang tipe apa saja?",tanya_info_kamar,0,ketersediaan,[DATA_DUMMY],True
+INT_0206,"Min, jatuh tempo pembayaran sewa bulanan setiap tanggal berapa mohon infonya",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0497,"Assalamualaikum, daftar harga semua tipe kamar di Kos Rindang Tarakan berapa saja terima kasih",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0568,"selamat siang kak, gas di dapur mini kamar e01 habis dari semalam, bisa minta tolong diganti kak",keluhan_fasilitas,2,keluhan_gas,[DATA_DUMMY],True
+INT_0650,"Min mau tanya, berapa harga sewa bulanan untuk Ekonomi ya min",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0570,"assalamualaikum, ac kamar x01 bocor netes air ke lantai, tolong dicek teknisi min",keluhan_fasilitas,2,keluhan_ac,[DATA_DUMMY],True
+INT_0441,"min, bisa jelaskan perbedaan harga dan fasilitas antara ekonomi, deluxe, dan exclusive?",tanya_info_kamar,0,perbandingan,[DATA_DUMMY],True
+INT_0676,Buatkan pantun lucu buat ulang tahun teman kantor mohon infonya,lainnya_out_of_context,3,ooc_umum,[DATA_DUMMY],True
+INT_0411,"Malam min, harga tiket pesawat dari Medan ke Singapura paling murah maskapai apa makasih kak",lainnya_out_of_context,3,ooc_wisata,[DATA_DUMMY],True
+INT_0778,"Kak, masih ada kamar kosong buat pekerja kantoran di Tarakan?",tanya_info_kamar,0,ketersediaan,[DATA_DUMMY],True
+INT_0218,"permisi kak, tolong jelaskan perbedaan rest api dan graphql di docker.",lainnya_out_of_context,3,ooc_coding,[DATA_DUMMY],True
+INT_0722,Bumbu rahasia bikin bakso biar rasanya mirip restoran apa ya mohon infonya,lainnya_out_of_context,3,ooc_resep,[DATA_DUMMY],True
+INT_0517,"Assalamualaikum, bantu jelaskan materi hukum Newton secara singkat buat tugas kuliah mohon infonya",lainnya_out_of_context,3,ooc_edukasi,[DATA_DUMMY],True
+INT_0798,"Halo min, di kamar Deluxe apakah sudah tersedia kipas angin mohon infonya",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0143,"Permisi kak, apa perlu bayar DP dulu saat booking Deluxe ya?",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0670,"permisi kak, berapa harga sewa bulanan untuk exclusive?",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0249,"Selamat pagi admin, lapor min, AC di kamar E03 tidak dingin dari semalam, cuma keluar angin saja tolong dibantu",keluhan_fasilitas,2,keluhan_ac,[DATA_DUMMY],True
+INT_0383,"Min mau tanya, apakah boleh membawa tamu atau teman kerja ke kamar ya min",tanya_info_kamar,0,lokasi_aturan,[DATA_DUMMY],True
+INT_0296,"Min mau tanya, gejala asam lambung naik dan cara mengatasinya secara alami gimana?",lainnya_out_of_context,3,ooc_kesehatan,[DATA_DUMMY],True
+INT_0244,"Permisi kak, lebih worth it pilih kamar Ekonomi atau Deluxe untuk pekerja kantoran mohon infonya",tanya_info_kamar,0,perbandingan,[DATA_DUMMY],True
+INT_0416,"klo budget saya 1,25 juta dapat kamar tipe apa di sini?",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0873,"Min mau tanya, cara ajukan pemesanan kamar mandiri lewat website gimana ya mohon infonya",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0167,"halo kos rindang, klo saya sudah submit form booking, kamar langsung ditahan atau tunggu validasi admin?",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0492,"Assalamualaikum, bedanya fasilitas tipe Deluxe dan Exclusive apa saja min?",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0660,"permisi kak, dapur umum di bawah kotor banget dan tempat sampahnya penuh belum diangkut.",keluhan_fasilitas,2,keluhan_kebersihan,[DATA_DUMMY],True
+INT_0334,"malam min, kos rindang tarakan ini khusus putra, putri, atau campur mohon infonya",tanya_info_kamar,0,lokasi_aturan,[DATA_DUMMY],True
+INT_0360,"assalamualaikum, berapa harga sewa bulanan untuk kamar exclusive terima kasih",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0102,"Malam min, untuk Ekonomi tarif per bulannya sudah termasuk listrik dan air belum makasih kak",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0400,"Malam min, buatkan contoh esai bahasa Inggris tentang perubahan iklim 200 kata ya min",lainnya_out_of_context,3,ooc_edukasi,[DATA_DUMMY],True
+INT_0066,Bisa jadwalin survei kamar Ekonomi dulu sebelum saya klik booking kak?,simulasi_dan_pemesanan,1,jadwal_survey,[DATA_DUMMY],True
+INT_0827,lampu kamar x11 mati dan stopkontak di dekat meja tidak nyala tolong dibantu,keluhan_fasilitas,2,keluhan_listrik,[DATA_DUMMY],True
+INT_0566,"halo min, berapa total yang harus dibayar di awal kalau masuk kamar deluxe selama setengah tahun ya min",simulasi_dan_pemesanan,1,kalkulator_biaya,[DATA_DUMMY],True
+INT_0509,"Min mau tanya, status booking saya masih pending, kapan bisa di-approve admin ya min",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0493,"Selamat siang kak, untuk listrik di Exclusive pakai token sendiri atau sudah gratis?",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0260,"Malam min, di Ekonomi apakah sudah tersedia parkiran motor kak?",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0049,"Min, cara ajukan pemesanan kamar mandiri lewat website gimana ya ya?",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0146,"Halo min, tipe kamar mana yang sudah ada CCTV 24 jam dan parkiran motor?",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0259,"Selamat pagi admin, brp lama batas waktu status Soft-Hold sebelum pemesanan hangus ya?",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0093,Untuk Deluxe tarif per bulannya sudah termasuk listrik dan air belum ya?,tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0444,"Halo Kos Rindang, lapor min, AC di kamar X08 tidak dingin sejak kemarin sore, cuma keluar angin saja.",keluhan_fasilitas,2,keluhan_ac,[DATA_DUMMY],True
+INT_0200,"min, berapa lama batas waktu status soft-hold sebelum pemesanan hangus?",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0232,"Kalau saya ambil kamar Exclusive untuk 1 bulan ditambah tambahan penghuni 1 orang, total biayanya berapa makasih kak",simulasi_dan_pemesanan,1,kalkulator_biaya,[DATA_DUMMY],True
+INT_0539,"Bisa jelaskan perbedaan harga dan fasilitas antara Ekonomi, Deluxe, dan Exclusive?",tanya_info_kamar,0,perbandingan,[DATA_DUMMY],True
+INT_0804,"Assalamualaikum, apakah kamar Deluxe masih ada yang kosong untuk bulan ini ya?",tanya_info_kamar,0,ketersediaan,[DATA_DUMMY],True
+INT_0227,"Assalamualaikum, apakah kamar Deluxe boleh diisi 2 orang dalam satu kamar mohon infonya",tanya_info_kamar,0,lokasi_aturan,[DATA_DUMMY],True
+INT_0790,"Assalamualaikum, kalau budget saya 800 ribuan dapat kamar tipe apa di sini min?",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0440,"min mau tanya, bagaimana cara memperbaiki error cors saat menggunakan react?",lainnya_out_of_context,3,ooc_coding,[DATA_DUMMY],True
+INT_0393,"Permisi kak, berapa lama batas waktu status Soft-Hold sebelum pemesanan hangus kak?",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0434,"Halo Kos Rindang, tipe kamar mana yang sudah ada kipas angin dan CCTV 24 jam?",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0572,"Permisi kak, harga tiket pesawat dari Bandung ke Singapura paling murah maskapai apa kak?",lainnya_out_of_context,3,ooc_wisata,[DATA_DUMMY],True
+INT_0446,"Kak, engsel pintu lemari di kamar E01 lepas, tolong dijadwalkan perbaikan min",keluhan_fasilitas,2,keluhan_furnitur,[DATA_DUMMY],True
+INT_0825,"halo min, lapor min, ac di kamar x04 tidak dingin sudah 2 hari ini, cuma keluar angin saja kak",keluhan_fasilitas,2,keluhan_ac,[DATA_DUMMY],True
+INT_0100,Di kamar Deluxe apakah sudah tersedia WC dalam?,tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0803,"Halo Kos Rindang, apa Exclusive masih ada yang kosong untuk bulan ini mohon infonya",tanya_info_kamar,0,ketersediaan,[DATA_DUMMY],True
+INT_0597,"Kunci pintu kamar X11 seret susah dibuka dari luar, minta tolong diperbaiki kak",keluhan_fasilitas,2,keluhan_furnitur,[DATA_DUMMY],True
+INT_0766,Apakah di Kos Rindang ada Smart TV untuk semua penghuni terima kasih,tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0055,"Halo Kos Rindang, status booking saya masih pending, kapan bisa di-approve admin mohon infonya",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0472,Buatkan pantun lucu buat ulang tahun teman kantor ya?,lainnya_out_of_context,3,ooc_umum,[DATA_DUMMY],True
+INT_0185,Bumbu rahasia bikin ayam geprek biar rasanya mirip restoran apa ya ya min,lainnya_out_of_context,3,ooc_resep,[DATA_DUMMY],True
+INT_0442,"assalamualaikum, fasilitas apa saja yang didapat kalau sewa kamar deluxe kak?",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0656,"Lapor min, AC di kamar D20 tidak dingin sejak pagi tadi, cuma keluar angin saja.",keluhan_fasilitas,2,keluhan_ac,[DATA_DUMMY],True
+INT_0277,"Malam min, saya mau booking tipe Exclusive mulai masuk minggu depan, bagaimana caranya terima kasih",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0580,"Permisi kak, harga tiket pesawat dari Jakarta ke Singapura paling murah maskapai apa makasih kak",lainnya_out_of_context,3,ooc_wisata,[DATA_DUMMY],True
+INT_0384,"Malam min, apakah boleh membawa tamu atau teman kerja ke kmr terima kasih",tanya_info_kamar,0,lokasi_aturan,[DATA_DUMMY],True
+INT_0181,"kak, bantu jelaskan materi sejarah majapahit secara singkat buat tugas kuliah ya min",lainnya_out_of_context,3,ooc_edukasi,[DATA_DUMMY],True
+INT_0189,"Malam min, lebih worth it pilih kamar Ekonomi atau Deluxe untuk pekerja kantoran?",tanya_info_kamar,0,perbandingan,[DATA_DUMMY],True
+INT_0582,"Selamat pagi admin, kalau saya ambil tipe Ekonomi untuk 2 bulan ditambah parkir mobil, total biayanya berapa ya min",simulasi_dan_pemesanan,1,kalkulator_biaya,[DATA_DUMMY],True
+INT_0817,"Selamat pagi admin, untuk listrik di tipe Ekonomi pakai token sendiri atau sudah gratis min?",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0325,"Saya ingin pesan 1 unit tipe Exclusive untuk 2 bulan, bisa langsung dibooking sekarang kak?",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0555,"Kak, tolong jelaskan perbedaan REST API dan GraphQL di PostgreSQL.",lainnya_out_of_context,3,ooc_coding,[DATA_DUMMY],True
+INT_0048,"Permisi kak, apakah perlu bayar DP dulu saat booking tipe Ekonomi makasih kak",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0075,apakah tipe deluxe masih ada yang kosong untuk bulan ini ya?,tanya_info_kamar,0,ketersediaan,[DATA_DUMMY],True
+INT_0485,"Min mau tanya, metode pembayaran sewa kos bisa lewat transfer bank atau QRIS mohon infonya",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0314,"assalamualaikum, stok kamar kosong yang tersedia sekarang tipe apa saja makasih kak",tanya_info_kamar,0,ketersediaan,[DATA_DUMMY],True
+INT_0410,gejala asam lambung naik dan cara mengatasinya secara alami gimana?,lainnya_out_of_context,3,ooc_kesehatan,[DATA_DUMMY],True
+INT_0550,"Halo min, simulasi biaya tipe Deluxe plus cleaning service kamar dan tambahan kasur per bulan jadi berapa min?",simulasi_dan_pemesanan,1,kalkulator_biaya,[DATA_DUMMY],True
+INT_0429,"Assalamualaikum, bumbu rahasia bikin ayam geprek biar rasanya mirip restoran apa ya mohon infonya",lainnya_out_of_context,3,ooc_resep,[DATA_DUMMY],True
+INT_0437,"Kos Rindang Tarakan ini khusus putra, putri, atau campur makasih kak",tanya_info_kamar,0,lokasi_aturan,[DATA_DUMMY],True
+INT_0786,"Min, berapa total yang harus dibayar di awal kalau masuk Deluxe selama 1 bulan ya min",simulasi_dan_pemesanan,1,kalkulator_biaya,[DATA_DUMMY],True
+INT_0831,"Kak, tolong jelaskan perbedaan REST API dan GraphQL di PostgreSQL mohon infonya",lainnya_out_of_context,3,ooc_coding,[DATA_DUMMY],True
+INT_0142,"selamat siang kak, bagaimana cara memperbaiki error cors saat menggunakan react?",lainnya_out_of_context,3,ooc_coding,[DATA_DUMMY],True
+INT_0133,Prediksi harga emas Antam bulan depan bakal naik atau turun?,lainnya_out_of_context,3,ooc_finansial,[DATA_DUMMY],True
+INT_0658,"Kak, gejala asam lambung naik dan cara mengatasinya secara alami gimana ya min",lainnya_out_of_context,3,ooc_kesehatan,[DATA_DUMMY],True
+INT_0065,"Selamat pagi admin, saya ingin pesan 1 unit Deluxe untuk 1 bulan, bisa langsung dibooking sekarang mohon infonya",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0175,"selamat pagi admin, cara ajukan pemesanan kamar mandiri lewat website gimana ya?",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0104,"Assalamualaikum, berapa lama batas waktu status Soft-Hold sebelum pemesanan hangus min?",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0357,"Selamat siang kak, berapa total yang harus dibayar di awal kalau masuk kamar Ekonomi selama setengah tahun?",simulasi_dan_pemesanan,1,kalkulator_biaya,[DATA_DUMMY],True
+INT_0024,"min mau tanya, tolong hitungkan estimasi total biaya sewa deluxe selama 1 tahun mohon infonya",simulasi_dan_pemesanan,1,kalkulator_biaya,[DATA_DUMMY],True
+INT_0406,Apakah perlu bayar DP dulu saat booking kamar Deluxe terima kasih,simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0608,"Kak, jatuh tempo pembayaran sewa bulanan setiap tanggal berapa kak?",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0389,Rekomendasi anime atau drama Korea terbaik yang wajib ditonton min?,lainnya_out_of_context,3,ooc_hiburan,[DATA_DUMMY],True
+INT_0481,"Selamat pagi admin, daftar harga semua tipe kamar di Kos Rindang Tarakan berapa saja?",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0593,"assalamualaikum, saya ingin pesan 1 unit tipe deluxe untuk 1 bulan, bisa langsung dibooking sekarang mohon infonya",simulasi_dan_pemesanan,1,booking_soft_hold,[DATA_DUMMY],True
+INT_0617,"Halo min, berapa harga sewa bulanan untuk Exclusive min?",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0064,"Min mau tanya, tipe kamar mana yang sudah ada Smart TV dan listrik gratis?",tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0137,"Kak, pintu pagar parkiran susah dikunci dan lampu parkiran mati sudah 2 hari ini min",keluhan_fasilitas,2,keluhan_keamanan,[DATA_DUMMY],True
+INT_0733,"Selamat siang kak, status booking saya masih pending, kapan bisa di-approve admin?",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0752,Untuk tipe Deluxe tarif per bulannya sudah termasuk listrik dan air belum?,tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0404,bedanya fasilitas tipe deluxe dan exclusive apa saja ya?,tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0680,"Halo Kos Rindang, status booking saya masih pending, kapan bisa di-approve admin min?",simulasi_dan_pemesanan,1,pembayaran,[DATA_DUMMY],True
+INT_0611,"Halo Kos Rindang, kalau budget saya 2 juta dapat kamar tipe apa di sini min?",tanya_info_kamar,0,harga,[DATA_DUMMY],True
+INT_0014,Smart TV di kamar D14 layarnya gelap dan remote tidak berfungsi tolong dibantu,keluhan_fasilitas,2,keluhan_elektronik,[DATA_DUMMY],True
+INT_0471,Buatkan contoh esai bahasa Inggris tentang perubahan iklim 200 kata ya min,lainnya_out_of_context,3,ooc_edukasi,[DATA_DUMMY],True
+INT_0601,di deluxe apakah sudah tersedia rak barang makasih kak,tanya_info_kamar,0,fasilitas,[DATA_DUMMY],True
+INT_0122,Smart TV di kmr D01 layarnya gelap dan remote tidak berfungsi.,keluhan_fasilitas,2,keluhan_elektronik,[DATA_DUMMY],True
+INT_0478,"Halo min, berapa total yang harus dibayar di awal kalau masuk tipe Deluxe selama 1 tahun mohon infonya",simulasi_dan_pemesanan,1,kalkulator_biaya,[DATA_DUMMY],True
+INT_0386,"Min mau tanya, lebih worth it pilih kamar Ekonomi atau Deluxe untuk pekerja kantoran?",tanya_info_kamar,0,perbandingan,[DATA_DUMMY],True
+INT_0466,"Assalamualaikum, rekomendasi anime atau drama Korea terbaik yang wajib ditonton ya?",lainnya_out_of_context,3,ooc_hiburan,[DATA_DUMMY],True

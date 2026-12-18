@@ -1,0 +1,102 @@
+name: Kos Rindang Tarakan Production
+
+x-backend-environment: &backend-environment
+  NODE_ENV: production
+  DB_HOST: db
+  AI_SERVICE_URL: http://ai-service:8000
+  WAHA_BASE_URL: http://waha:3000
+  WHATSAPP_WEBHOOK_URL: http://backend:3001/api/v1/webhook/whatsapp
+
+services:
+  db:
+    image: postgres:19-alpine
+    container_name: kos-rindang-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "pg_isready -U $${DB_USER} -d $${DB_NAME}"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  ai-service:
+    image: ghcr.io/kos-rindang-tarakan/ai-service:${AI_IMAGE_TAG:-latest}
+    container_name: kos-rindang-ai-service
+    restart: unless-stopped
+    env_file:
+      - ai-service.env
+    # no published ports: backend reaches it as http://ai-service:8000
+
+  waha:
+    image: devlikeapro/waha:noweb-2026.11.1
+    container_name: kos-rindang-waha
+    restart: unless-stopped
+    environment:
+      WAHA_API_KEY: ${WAHA_API_KEY}
+      WHATSAPP_DEFAULT_ENGINE: NOWEB
+      WHATSAPP_SWAGGER_ENABLED: "false"
+      WAHA_DASHBOARD_ENABLED: ${WAHA_DASHBOARD_ENABLED:-false}
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME:-waha}
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD:-}
+      WAHA_PRINT_QR: "false"
+      WAHA_DEBUG_MODE: "false"
+      WAHA_NOWEB_WA_VERSION: auto-web
+      WAHA_WORKER_ID: waha
+      TZ: Asia/Makassar
+      WAHA_LOG_FORMAT: ${WAHA_LOG_FORMAT:-JSON}
+      WAHA_LOG_LEVEL: ${WAHA_LOG_LEVEL:-info}
+      WAHA_HTTP_LOG_LEVEL: ${WAHA_HTTP_LOG_LEVEL:-info}
+      WHATSAPP_SESSIONS_POSTGRESQL_URL: postgres://${DB_USER}:${DB_PASSWORD}@db:5432/postgres?sslmode=disable
+    healthcheck:
+      test:
+        - "CMD"
+        - "node"
+        - "-e"
+        - "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  backend:
+    image: ghcr.io/kos-rindang-tarakan/kos-rindang-backend:${BACKEND_IMAGE_TAG:-latest}
+    container_name: kos-rindang-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment: *backend-environment
+    ports:
+      - "127.0.0.1:3001:3001" # loopback only — host reverse proxy terminates TLS
+    depends_on:
+      db:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+      waha:
+        condition: service_started
+
+  backend-migrate:
+    profiles:
+      - migrate
+    image: ghcr.io/kos-rindang-tarakan/kos-rindang-backend:${BACKEND_IMAGE_TAG:-latest}
+    env_file:
+      - .env
+    environment: *backend-environment
+    command:
+      - "bun"
+      - "dist/migrate.js"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

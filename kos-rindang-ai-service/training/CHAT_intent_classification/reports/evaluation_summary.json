@@ -1,0 +1,222 @@
+[
+  {
+    "model_name": "TF-IDF + LinearSVC (Baseline)",
+    "val_macro_f1": 1.0,
+    "test_metrics": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_f1": {
+        "tanya_info_kamar": 1.0,
+        "simulasi_dan_pemesanan": 1.0,
+        "keluhan_fasilitas": 1.0,
+        "lainnya_out_of_context": 1.0
+      },
+      "confusion_matrix": [
+        [
+          51,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          24
+        ]
+      ]
+    },
+    "ooc_15_correct": 10,
+    "ooc_15_total": 15,
+    "ooc_15_accuracy": 0.6667,
+    "train_time_sec": 0.06,
+    "avg_inference_latency_ms": 1.808,
+    "model_size_mb": null
+  },
+  {
+    "model_name": "TF-IDF + LinearSVC (Class Weight + Tuned)",
+    "best_params": {
+      "clf__C": 0.25,
+      "tfidf__min_df": 1,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "val_macro_f1": 1.0,
+    "test_metrics": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_f1": {
+        "tanya_info_kamar": 1.0,
+        "simulasi_dan_pemesanan": 1.0,
+        "keluhan_fasilitas": 1.0,
+        "lainnya_out_of_context": 1.0
+      },
+      "confusion_matrix": [
+        [
+          51,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          24
+        ]
+      ]
+    },
+    "ooc_15_correct": 9,
+    "ooc_15_total": 15,
+    "ooc_15_accuracy": 0.6,
+    "train_time_sec": 6.08,
+    "avg_inference_latency_ms": 9.068,
+    "model_size_mb": 0.092
+  },
+  {
+    "model_name": "TF-IDF + LinearSVC (SMOTE + Tuned)",
+    "best_params": {
+      "clf__C": 0.5,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "val_macro_f1": 1.0,
+    "test_metrics": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_f1": {
+        "tanya_info_kamar": 1.0,
+        "simulasi_dan_pemesanan": 1.0,
+        "keluhan_fasilitas": 1.0,
+        "lainnya_out_of_context": 1.0
+      },
+      "confusion_matrix": [
+        [
+          51,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          24
+        ]
+      ]
+    },
+    "ooc_15_correct": 11,
+    "ooc_15_total": 15,
+    "ooc_15_accuracy": 0.7333,
+    "train_time_sec": 2.36,
+    "avg_inference_latency_ms": 0.82,
+    "model_size_mb": 0.092
+  },
+  {
+    "model_name": "IndoBERT (indobert-base-p1 + Weighted Loss)",
+    "val_macro_f1": 1.0,
+    "test_metrics": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_f1": {
+        "tanya_info_kamar": 1.0,
+        "simulasi_dan_pemesanan": 1.0,
+        "keluhan_fasilitas": 1.0,
+        "lainnya_out_of_context": 1.0
+      },
+      "confusion_matrix": [
+        [
+          51,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          24
+        ]
+      ]
+    },
+    "ooc_15_correct": 14,
+    "ooc_15_total": 15,
+    "ooc_15_accuracy": 0.9333,
+    "train_time_sec": 25.44,
+    "avg_inference_latency_ms": 11.46,
+    "model_size_mb": 475.418,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5956,
+        "val_macro_f1": 1.0
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.0055,
+        "val_macro_f1": 1.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0027,
+        "val_macro_f1": 1.0
+      }
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+info:
+  name: Health
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/ai/health"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: "200"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/health"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: date
+          value: Fri, 04 Dec 2026 10:31:06 GMT
+        - name: server
+          value: uvicorn
+        - name: content-length
+          value: "243"
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": "ok",
+            "intent_model": "indobert",
+            "chroma_collection": "kos_rindang_kb_v1",
+            "chroma_doc_count": 10,
+            "primary_llm_configured": true,
+            "fallback_llm_url": "http://<IP_VM_INSTABOX>:11434/v1",
+            "sentiment_model": "indobert",
+            "sentiment_ready": true,
+            "recommender_ready": true,
+            "forecaster_ready": true
+          }

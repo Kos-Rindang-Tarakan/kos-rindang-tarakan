@@ -1,0 +1,26 @@
+{
+  "total_rooms": 46,
+  "historical": [
+    { "month": "2025-12", "occupancy_rate": 76.1 },
+    { "month": "2026-01", "occupancy_rate": 71.7 },
+    { "month": "2026-02", "occupancy_rate": 67.4 },
+    { "month": "2026-03", "occupancy_rate": 69.6 },
+    { "month": "2026-04", "occupancy_rate": 65.2 },
+    { "month": "2026-05", "occupancy_rate": 69.6 },
+    { "month": "2026-06", "occupancy_rate": 93.5 },
+    { "month": "2026-07", "occupancy_rate": 95.7 },
+    { "month": "2026-08", "occupancy_rate": 93.5 },
+    { "month": "2026-09", "occupancy_rate": 89.1 },
+    { "month": "2026-10", "occupancy_rate": 87.0 },
+    { "month": "2026-11", "occupancy_rate": 87.0 }
+  ],
+  "forecast": [
+    { "month": "2026-12", "predicted_occupancy_rate": 74.6, "lower_bound": 73.6, "upper_bound": 75.7 },
+    { "month": "2027-01", "predicted_occupancy_rate": 70.3, "lower_bound": 69.2, "upper_bound": 71.4 },
+    { "month": "2027-02", "predicted_occupancy_rate": 67.4, "lower_bound": 66.3, "upper_bound": 68.5 },
+    { "month": "2027-03", "predicted_occupancy_rate": 71.0, "lower_bound": 69.9, "upper_bound": 72.1 },
+    { "month": "2027-04", "predicted_occupancy_rate": 65.9, "lower_bound": 64.9, "upper_bound": 67.0 },
+    { "month": "2027-05", "predicted_occupancy_rate": 68.8, "lower_bound": 67.8, "upper_bound": 69.9 }
+  ],
+  "warnings": []
+}

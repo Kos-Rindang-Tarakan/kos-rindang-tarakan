@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "project": "Kos Rindang Tarakan — Hybrid RAG Knowledge Base",
+    "team_id": "A26-CS003",
+    "collection_name": "kos_rindang_kb_v1",
+    "data_source_primary": "Kost_Rindang.xlsx (update 2026-11-18)",
+    "notes": "Chunk dengan data_status='VERIFIED_UMKM' bersumber langsung dari data primer UMKM. Chunk dengan data_status='PLACEHOLDER_PERLU_KONFIRMASI_PIC' wajib diverifikasi ke PIC UMKM sebelum produksi."
+  },
+  "documents": [
+    {
+      "doc_id": "KB-PROFIL-001",
+      "title": "Profil Umum Kos Rindang Tarakan",
+      "category": "profil_umkm",
+      "room_type_id": "ALL",
+      "intent_scope": ["tanya_info_kamar"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Kos Rindang Tarakan adalah jasa penginapan kos bulanan yang berlokasi di Tarakan, Kalimantan Utara, dengan target utama pekerja kantoran serta penghuni bulanan lainnya. Kos Rindang memiliki total 46 unit kamar yang terbagi ke dalam 3 tipe, yaitu Tipe Ekonomi (5 kamar), Tipe Deluxe (26 kamar), dan Tipe Exclusive (15 kamar). Lingkungan kos bersifat asri dan dilengkapi fasilitas umum berupa CCTV 24 jam serta area parkiran."
+    },
+    {
+      "doc_id": "KB-ROOM-TP001",
+      "title": "Detail Kamar Tipe Ekonomi (TP001)",
+      "category": "tipe_kamar",
+      "room_type_id": "TP001",
+      "intent_scope": ["tanya_info_kamar", "simulasi_dan_pemesanan"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Tipe Ekonomi (ID: TP001) adalah pilihan paling ekonomis di Kos Rindang Tarakan dengan harga sewa Rp750.000 per bulan. Total tersedia 5 kamar (E01 sampai E05). Fasilitas di dalam kamar meliputi kipas angin, spring bed, dan lemari. Fasilitas bersama meliputi dapur umum dan kamar mandi umum. Utilitas pada Tipe Ekonomi sudah termasuk listrik gratis dan air gratis (tidak menggunakan token terpisah), serta akses fasilitas umum CCTV 24 jam, parkiran, dan lingkungan asri."
+    },
+    {
+      "doc_id": "KB-ROOM-TP002",
+      "title": "Detail Kamar Tipe Deluxe (TP002)",
+      "category": "tipe_kamar",
+      "room_type_id": "TP002",
+      "intent_scope": ["tanya_info_kamar", "simulasi_dan_pemesanan"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Tipe Deluxe (ID: TP002) adalah tipe kamar terpopuler di Kos Rindang Tarakan dengan harga sewa Rp1.250.000 per bulan. Total tersedia 26 kamar (D01 sampai D26). Fasilitas dalam kamar meliputi spring bed, lemari, AC, TV, TV kabel, dan WC dalam. Utilitas yang disediakan meliputi WiFi gratis, air, gas, serta listrik menggunakan token masing-masing. Penghuni juga mendapatkan akses CCTV 24 jam, parkiran, dan lingkungan asri."
+    },
+    {
+      "doc_id": "KB-ROOM-TP003",
+      "title": "Detail Kamar Tipe Exclusive (TP003)",
+      "category": "tipe_kamar",
+      "room_type_id": "TP003",
+      "intent_scope": ["tanya_info_kamar", "simulasi_dan_pemesanan"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Tipe Exclusive (ID: TP003) adalah tipe kamar paling lengkap di Kos Rindang Tarakan dengan harga sewa Rp2.000.000 per bulan. Total tersedia 15 kamar (X01 sampai X15). Fasilitas dalam kamar meliputi spring bed, lemari, rak barang, AC, Smart TV, kulkas 2 pintu, dapur mini beserta peralatannya, kamar mandi dalam, dan balkon belakang. Utilitas mencakup WiFi gratis, air, gas, dan listrik token masing-masing, ditambah fasilitas umum CCTV 24 jam, parkiran, dan lingkungan asri."
+    },
+    {
+      "doc_id": "KB-COMPARE-001",
+      "title": "Perbandingan Ringkas Tipe Ekonomi vs Deluxe vs Exclusive",
+      "category": "perbandingan_kamar",
+      "room_type_id": "ALL",
+      "intent_scope": ["tanya_info_kamar", "simulasi_dan_pemesanan"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Perbandingan 3 tipe kamar di Kos Rindang Tarakan: (1) Ekonomi Rp750.000/bulan memakai kipas angin, kamar mandi & dapur umum, tetapi listrik dan air sudah gratis; cocok untuk anggaran hemat. (2) Deluxe Rp1.250.000/bulan sudah mendapatkan AC, WC dalam, TV & TV kabel, WiFi gratis, air, dan gas dengan listrik token sendiri; cocok untuk pekerja kantoran. (3) Exclusive Rp2.000.000/bulan menambahkan Smart TV, kulkas 2 pintu, dapur mini dengan peralatan, rak barang, dan balkon belakang dengan listrik token sendiri; cocok bagi yang menginginkan privasi dan kenyamanan penuh."
+    },
+    {
+      "doc_id": "KB-STOCK-NOTE-001",
+      "title": "Kebijakan Informasi Ketersediaan Stok Kamar Real-Time",
+      "category": "ketersediaan_stok",
+      "room_type_id": "ALL",
+      "intent_scope": ["tanya_info_kamar", "simulasi_dan_pemesanan"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Catatan sistem: Data snapshot per 18 November 2026 menunjukkan 40 dari 46 kamar terisi dan 6 kamar kosong (2 Ekonomi, 2 Deluxe, 2 Exclusive). Untuk menjawab pertanyaan ketersediaan kamar secara akurat, chatbot wajib membaca angka stok real-time yang dikirimkan dari Backend PostgreSQL melalui konteks dinamis, atau mengarahkan calon penghuni memeriksa halaman Katalog Kamar pada website Kos Rindang Tarakan."
+    },
+    {
+      "doc_id": "KB-BOOKING-001",
+      "title": "Alur Pemesanan Mandiri (Soft-Hold) dan Validasi Admin",
+      "category": "alur_pemesanan",
+      "room_type_id": "ALL",
+      "intent_scope": ["simulasi_dan_pemesanan"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Pemesanan kamar di Kos Rindang Tarakan dilakukan secara mandiri melalui website: (1) Calon penghuni memilih tipe kamar di katalog dan dapat menghitung estimasi biaya beserta add-ons menggunakan Kalkulator Biaya. (2) Mengisi form pengajuan pemesanan mandiri sehingga transaksi tercatat berstatus Pending (Soft-Hold) untuk mencegah benturan stok. (3) Pembayaran dilakukan secara langsung di luar sistem (transfer/QRIS/tunai sesuai arahan Admin; belum menggunakan payment gateway otomatis) lalu dikonfirmasi ke WhatsApp Admin. (4) Setelah Admin menyetujui (Approve) di Panel PMS, status berubah menjadi aktif dan stok kamar otomatis berkurang 1 unit."
+    },
+    {
+      "doc_id": "KB-ADDONS-001",
+      "title": "Daftar Fasilitas Tambahan (Add-ons) dan Estimasi Biaya",
+      "category": "add_ons",
+      "room_type_id": "ALL",
+      "intent_scope": ["simulasi_dan_pemesanan", "tanya_info_kamar"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-12-03",
+      "content": "[KONFIRMASI PIC UMKM] Fasilitas tambahan (add-ons) yang dapat disimulasikan di Kalkulator Biaya website Kos Rindang Tarakan meliputi: (1) Tambahan biaya fasilitas tambahan silahkan hubungi admin untuk harga lebih lanjut. Sinkronkan angka tarif add-ons di chunk ini dengan data tabel add-ons pada Backend PostgreSQL."
+    },
+    {
+      "doc_id": "KB-LOKASI-RULES-001",
+      "title": "Alamat Lengkap, Jam Operasional Admin, dan Tata Tertib Kos",
+      "category": "tata_tertib",
+      "room_type_id": "ALL",
+      "intent_scope": ["tanya_info_kamar"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-12-03",
+      "content": "Alamat lengkap Kos Rindang Tarakan: Jl. Ladang II, Pamusian, Kec. Tarakan Tengah, Kota Tarakan, Kalimantan Utara. Kategori penghuni: [PUTRA / PUTRI / CAMPUR]. Tata tertib utama: (1) Tamu menginap wajib melapor ke Admin; (2) Jatuh tempo pembayaran sewa tergantung persetujuan dengan admin"
+    },
+    {
+      "doc_id": "KB-COMPLAINT-001",
+      "title": "Prosedur Penanganan Keluhan Fasilitas Penghuni",
+      "category": "eskalasi_keluhan",
+      "room_type_id": "ALL",
+      "intent_scope": ["keluhan_fasilitas"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-12-03",
+      "content": "Jika penghuni melaporkan kendala atau kerusakan fasilitas (seperti AC tidak dingin/bocor, WiFi mati, air tidak mengalir, token listrik bermasalah, atau kerusakan elektronik/furnitur), sistem mencatat laporan tersebut sebagai tiket eskalasi prioritas ke Panel Admin PMS. Chatbot wajib meminta atau mengonfirmasi nomor kamar dan detail kendala secara singkat agar Admin dapat segera menindaklanjuti perbaikan."
+    }
+  ]
+}

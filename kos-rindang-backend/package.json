@@ -1,0 +1,54 @@
+{
+  "name": "kos-rindang-backend",
+  "private": true,
+  "type": "module",
+  "module": "index.ts",
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --minify --target bun && bun build src/db/migrate.ts --outdir dist --minify --target bun && bun build src/db/seed.ts --outdir dist --minify --target bun",
+    "dev": "bun run --hot src/index.ts",
+    "test": "bun test src/lib src/services/pricing.test.ts src/services/admin/images.test.ts && bun test src/services/chat.test.ts src/services/admin/whatsapp.test.ts && bun test src/repositories",
+    "hooks:install": "bun scripts/install-hooks.ts",
+    "prepare": "bun scripts/install-hooks.ts",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "type:check": "bun check",
+    "db:generate": "bunx --bun drizzle-kit generate",
+    "db:migrate": "bunx --bun drizzle-kit migrate",
+    "db:push": "bunx --bun drizzle-kit push",
+    "db:studio": "bunx --bun drizzle-kit studio",
+    "db:seed": "bun run src/db/seed.ts"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.30",
+    "axios": "^1.22.0",
+    "better-auth": "^1.7.29",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "drizzle-orm": "^1.0.0-rc.6",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "morgan": "^1.12.1",
+    "pg": "^8.23.1",
+    "winston": "^3.19.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/bun": "latest",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^1.0.0-rc.6",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}

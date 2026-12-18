@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# pre-commit: auto-fix and gate the staged changes.
+# 1. Auto-format the staged files and re-stage them.
+# 2. Auto-lint-fix the staged JS/TS files and re-stage them.
+# 3. Type-check the whole project (staged or not).
+set -euo pipefail
+
+# oxfmt understands these; oxlint only lintable JS/TS — and it *errors* when
+# given no lintable files at all, so the two lists are kept separate.
+FORMAT_GLOBS=('*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.json' '*.md')
+LINT_GLOBS=('*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs')
+
+fmt_files=$(mktemp)
+lint_files=$(mktemp)
+trap 'rm -f "$fmt_files" "$lint_files"' EXIT
+
+# Hooks run from the repo root; -z keeps odd filenames NUL-safe.
+# diff-filter=ACMR skips deleted files (renames report the new path only).
+git diff --cached --name-only --diff-filter=ACMR -z -- "${FORMAT_GLOBS[@]}" > "$fmt_files"
+git diff --cached --name-only --diff-filter=ACMR -z -- "${LINT_GLOBS[@]}" > "$lint_files"
+
+if [ -s "$fmt_files" ]; then
+  xargs -0 bunx oxfmt --write < "$fmt_files"
+  xargs -0 git add -- < "$fmt_files"
+fi
+
+if [ -s "$lint_files" ]; then
+  xargs -0 bunx oxlint --fix < "$lint_files"
+  xargs -0 git add -- < "$lint_files"
+fi
+
+# Type check covers every file, not just the staged ones.
+bun run type:check

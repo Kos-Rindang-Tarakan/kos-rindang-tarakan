@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta 46 Unit Real-Time — Kos Rindang Tarakan</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./public/images/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./public/images/apple-touch-icon-180.png" />
+  <meta name="theme-color" content="#093022" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./docs/branding/tokens/brand-tokens.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rindang: {
+              950: '#051E15',
+              900: '#093022',
+              800: '#114D37',
+              700: '#1B6B4E',
+              100: '#E9F4EF',
+              50: '#F7FAF8'
+            },
+            coklat: {
+              muda: '#C49A6C',
+              hover: '#B38656',
+              emas: '#DFBB82',
+              tua: '#8F6632',
+              soft: '#FAF5EE'
+            },
+            ink: {
+              DEFAULT: '#14241E',
+              muted: '#50635B'
+            }
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Montserrat"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 10px 30px -10px rgba(9, 48, 34, 0.10)',
+            pill: '0 14px 36px -8px rgba(5, 30, 21, 0.32)'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="font-sans text-ink bg-white antialiased selection:bg-coklat-muda/25 selection:text-rindang-900 overflow-x-hidden">
+
+  <!-- Solid Deep Forest Top Navigation -->
+  <header class="sticky top-0 z-40 bg-rindang-900 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[74px] gap-2 sm:gap-4">
+        <a href="index.html" data-nav-page="beranda" class="flex items-center gap-2 sm:gap-3 shrink-0 group">
+          <img src="./public/images/logo-icon-transparent-gold.png" alt="Logo Kos Rindang Tarakan" class="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+          <div class="leading-none">
+            <span class="block font-display text-lg sm:text-2xl font-extrabold tracking-tight text-white">Kos Rindang</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-gray-300 whitespace-nowrap" aria-label="Navigasi Utama">
+          <a href="index.html" class="hover:text-white transition-colors">Beranda</a>
+          <a href="bandingkan.html" class="hover:text-white transition-colors">Kamar</a>
+          <a href="kalkulator.html" class="hover:text-white transition-colors">Kalkulator</a>
+          <a href="peta-unit.html" class="text-coklat-emas font-semibold border-b-2 border-coklat-emas pb-1">Peta Unit</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button type="button" id="openBookingHeaderBtn" class="inline-flex items-center justify-center whitespace-nowrap rounded-lg px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-coklat-muda hover:bg-coklat-hover shadow focus:outline-none focus:ring focus:ring-coklat-muda/50 relative overflow-hidden before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.55)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:[transition:background-position_0s_ease] hover:before:bg-[position:-100%_0,0_0] hover:before:duration-[1500ms] transition-colors">
+            Booking Mandiri
+          </button>
+
+          <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border border-white/20 text-white hover:bg-white/10" aria-label="Buka Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-5 pt-2 border-t border-white/10">
+        <div class="flex flex-col gap-1.5 text-sm font-medium text-gray-200">
+          <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-white/10 mobile-nav-link">Beranda</a>
+          <a href="bandingkan.html" class="px-3 py-2 rounded-lg hover:bg-white/10 mobile-nav-link">Kamar &amp; Fasilitas</a>
+          <a href="kalkulator.html" class="px-3 py-2 rounded-lg hover:bg-white/10 mobile-nav-link">Kalkulator &amp; Rekomendasi</a>
+          <a href="peta-unit.html" class="px-3 py-2 rounded-lg bg-white/10 text-coklat-emas font-semibold mobile-nav-link">Peta 46 Unit Real-Time</a>
+        </div>
+      </div>
+    </div>
+  </header>
+<main>
+    <!-- Dedicated Page: Peta Ketersediaan 46 Unit -->
+    <section class="relative bg-rindang-900 text-white py-12 border-b border-white/10 overflow-hidden">
+      <img src="./public/images/logo-icon-transparent-gold.png" alt="" aria-hidden="true" class="pointer-events-none select-none hidden md:block absolute right-10 -bottom-10 w-64 opacity-[0.04]" />
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-coklat-emas hover:underline mb-3">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Kembali ke Beranda</span>
+          </a>
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coklat-emas mb-1">MASTER DATA 46 UNIT KAMAR</p>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Peta Ketersediaan Unit Real-Time</h1>
+        </div>
+        <a href="bandingkan.html" class="inline-flex items-center justify-center whitespace-nowrap rounded-lg px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-coklat-muda hover:bg-coklat-hover shadow focus:outline-none focus:ring focus:ring-coklat-muda/50 relative overflow-hidden before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.55)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:[transition:background-position_0s_ease] hover:before:bg-[position:-100%_0,0_0] hover:before:duration-[1500ms] transition-colors gap-2">
+          <span>Bandingkan Tipe Kamar</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="py-12 sm:py-16 bg-rindang-50 min-h-[65vh]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <p class="text-sm text-gray-600">Klik unit berstatus <strong class="text-rindang-900">Kosong</strong> untuk langsung mengajukan booking mandiri (Soft-Hold).</p>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-gray-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rindang-900"></span> Kosong (Siap Booking)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-coklat-muda"></span> Soft-Hold (Menunggu Admin)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-gray-300"></span> Terisi</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-6" role="tablist">
+          <button type="button" data-unit-tab="all" class="px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-rindang-900 text-white">Semua (46)</button>
+          <button type="button" data-unit-tab="TP001" class="px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-white text-rindang-900 border border-rindang-900/15 hover:bg-rindang-100">Ekonomi · E01–E05 (5)</button>
+          <button type="button" data-unit-tab="TP002" class="px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-white text-rindang-900 border border-rindang-900/15 hover:bg-rindang-100">Deluxe · D01–D26 (26)</button>
+          <button type="button" data-unit-tab="TP003" class="px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-white text-rindang-900 border border-rindang-900/15 hover:bg-rindang-100">Exclusive · X01–X15 (15)</button>
+        </div>
+
+        <div id="unitMapGrid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2.5"></div>
+      </div>
+    </section>
+</main>
+  <!-- Solid Evergreen Footer -->
+  <footer class="bg-rindang-950 text-gray-300 pt-14 pb-9">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-9 pb-10 border-b border-white/10">
+        <div class="max-w-sm">
+          <div class="mb-4">
+            <img src="./public/images/logo-transparent-gold.png" alt="Logo Kos Rindang Tarakan" class="h-20 w-auto object-contain" />
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-coklat-emas mb-2">
+            Hunian Asri. Hidup Lebih Nyaman.
+          </p>
+          <p class="text-xs text-gray-400 leading-relaxed max-w-xs">
+            Hunian bulanan khusus pekerja kantoran dan profesional di Tarakan, Kalimantan Utara.
+          </p>
+          <div class="mt-3 flex flex-col gap-1 text-xs">
+            <a href="https://wa.me/6282256699705" target="_blank" rel="noopener noreferrer" class="text-coklat-emas hover:underline font-medium">WhatsApp: +62 822-5669-9705</a>
+            <a href="https://maps.app.goo.gl/HHKk9fqY3f4UV3zp6" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors">Google Maps: Kos Rindang Tarakan</a>
+          </div>
+        </div>
+
+        <div class="md:min-w-[220px]">
+          <h4 class="font-display text-xs font-bold uppercase tracking-wider text-coklat-emas mb-3.5">Halaman</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="bandingkan.html" class="hover:text-white transition-colors">Katalog Kamar &amp; Fasilitas</a></li>
+            <li><a href="kalkulator.html" class="hover:text-white transition-colors">Kalkulator &amp; Rekomendasi</a></li>
+            <li><a href="peta-unit.html" class="hover:text-white transition-colors">Peta 46 Unit Real-Time</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+        <p>&copy; 2026 Kos Rindang Tarakan · Capstone Asah 2026 (Tim A26-CS003)</p>
+        <p>Brand Kit resmi: <a href="./docs/branding/brand-guidelines.html" class="text-coklat-emas hover:underline font-medium">docs/branding/brand-guidelines.html</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Kamar -->
+  <div id="roomDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-rindang-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative h-56 sm:h-64 shrink-0">
+        <img id="detailModalImg" src="./public/images/kamar-deluxe.jpg" alt="" class="w-full h-full object-cover" />
+        <button type="button" id="closeDetailModalBtn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 text-rindang-900 flex items-center justify-center shadow hover:bg-coklat-muda hover:text-white transition-colors" aria-label="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div id="detailModalBadges" class="absolute bottom-4 left-4 flex gap-2"></div>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+          <div>
+            <h3 id="detailModalTitle" class="font-display text-2xl font-extrabold text-rindang-900"></h3>
+            <p id="detailModalMeta" class="text-xs text-gray-500 mt-1"></p>
+          </div>
+          <p id="detailModalPrice" class="text-2xl font-bold text-coklat-tua shrink-0"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Fasilitas Lengkap</h4>
+          <div id="detailModalFacilities" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Unit Kosong Siap Booking</h4>
+          <div id="detailModalUnits" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="pt-4 border-t border-gray-100 flex justify-end gap-3">
+          <button type="button" id="detailModalCalcBtn" class="px-4 py-2.5 rounded-lg border border-rindang-900/20 text-xs font-bold text-rindang-900 hover:bg-rindang-100 transition-colors">
+            Hitung di Kalkulator
+          </button>
+          <button type="button" id="detailModalBookBtn" class="inline-flex items-center justify-center whitespace-nowrap rounded-lg px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-coklat-muda hover:bg-coklat-hover shadow focus:outline-none focus:ring focus:ring-coklat-muda/50 relative overflow-hidden before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.55)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:[transition:background-position_0s_ease] hover:before:bg-[position:-100%_0,0_0] hover:before:duration-[1500ms] transition-colors">
+            Booking Mandiri
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Booking Mandiri (Soft-Hold) -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-rindang-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coklat-tua">PEMESANAN MANDIRI · SOFT-HOLD</p>
+          <h3 id="bookingModalTitle" class="font-display text-2xl font-extrabold text-rindang-900 mt-1">Booking Mandiri</h3>
+        </div>
+        <button type="button" id="closeBookingModalBtn" class="p-1.5 rounded-lg text-gray-400 hover:text-rindang-900 hover:bg-gray-100 transition-colors" aria-label="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="bookingForm" class="space-y-4">
+        <div>
+          <label for="bookingTypeSelect" class="block text-xs font-semibold text-gray-700 mb-1">Tipe Kamar</label>
+          <select id="bookingTypeSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-coklat-muda">
+            <option value="TP001">Ekonomi — Rp 750.000 / bulan</option>
+            <option value="TP002">Deluxe — Rp 1.250.000 / bulan</option>
+            <option value="TP003">Exclusive — Rp 2.000.000 / bulan</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="bookingUnitSelect" class="block text-xs font-semibold text-gray-700 mb-1">Pilih Nomor Kamar Kosong</label>
+          <select id="bookingUnitSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium focus:outline-none focus:border-coklat-muda"></select>
+          <p id="bookingNoStockError" class="hidden text-xs text-rose-600 font-medium mt-1">Semua unit pada tipe ini sedang terisi atau dalam status Soft-Hold.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bookingName" class="block text-xs font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+            <input id="bookingName" type="text" required placeholder="Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-coklat-muda" />
+          </div>
+          <div>
+            <label for="bookingPhone" class="block text-xs font-semibold text-gray-700 mb-1">Nomor WhatsApp</label>
+            <input id="bookingPhone" type="tel" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-coklat-muda" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bookingCheckin" class="block text-xs font-semibold text-gray-700 mb-1">Tanggal Masuk</label>
+            <input id="bookingCheckin" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-coklat-muda" />
+          </div>
+          <div>
+            <label for="bookingDuration" class="block text-xs font-semibold text-gray-700 mb-1">Durasi (Bulan)</label>
+            <input id="bookingDuration" type="number" min="1" max="24" value="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-coklat-muda" />
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-coklat-soft border border-coklat-muda/30 flex items-center justify-between text-sm">
+          <span class="text-gray-600">Estimasi Total Sewa</span>
+          <span id="bookingSummaryTotal" class="font-bold text-rindang-900">Rp 1.250.000</span>
+        </div>
+
+        <button type="submit" id="bookingSubmitBtn" class="inline-flex items-center justify-center whitespace-nowrap rounded-lg px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-coklat-muda hover:bg-coklat-hover shadow focus:outline-none focus:ring focus:ring-coklat-muda/50 relative overflow-hidden before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.55)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:[transition:background-position_0s_ease] hover:before:bg-[position:-100%_0,0_0] hover:before:duration-[1500ms] transition-colors w-full">
+          Konfirmasi Booking Mandiri
+        </button>
+      </form>
+
+      <div id="bookingSuccessView" class="hidden space-y-4 text-center py-2">
+        <img src="./public/images/logo-transparent-green.png" alt="Logo Kos Rindang Tarakan" class="h-12 w-auto mx-auto object-contain" />
+        <div class="w-14 h-14 mx-auto rounded-full bg-rindang-100 text-rindang-900 flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-coklat-soft text-coklat-tua text-[11px] font-bold uppercase tracking-wider">Status: Pending (Soft-Hold)</span>
+          <h4 class="font-display text-xl font-bold text-rindang-900 mt-2">Kamar Berhasil Ditahan Sementara!</h4>
+          <p id="bookingSuccessDetail" class="text-xs text-gray-600 mt-1.5 leading-relaxed"></p>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <a id="openWaConfirmLink" href="https://wa.me/6282256699705" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center whitespace-nowrap rounded-lg px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-coklat-muda hover:bg-coklat-hover shadow focus:outline-none focus:ring focus:ring-coklat-muda/50 relative overflow-hidden before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.55)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:[transition:background-position_0s_ease] hover:before:bg-[position:-100%_0,0_0] hover:before:duration-[1500ms] transition-colors w-full gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Kirim Konfirmasi via WhatsApp</span>
+          </a>
+          <button type="button" id="copyWaConfirmBtn" class="w-full py-2.5 rounded-lg border border-rindang-900/20 text-xs font-semibold text-rindang-900 hover:bg-rindang-50 transition-colors">
+            Salin Pesan Konfirmasi
+          </button>
+          <button type="button" id="bookingDoneBtn" class="w-full py-2.5 rounded-lg border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-50 transition-colors">
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Widget (Zero AI Icons) -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <div id="chatWidgetPanel" class="hidden mb-3 w-[calc(100vw-2.5rem)] max-w-[370px] bg-white rounded-3xl shadow-2xl border border-rindang-900/15 overflow-hidden flex flex-col max-h-[520px]">
+      <div class="bg-rindang-900 text-white px-4 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="./public/images/logo-icon-square-512.png" alt="Logo Kos Rindang" class="w-9 h-9 rounded-xl border border-coklat-emas/40 object-cover shrink-0" />
+          <div>
+            <p class="text-sm font-bold leading-none">Asisten Kos Rindang</p>
+            <p class="text-[11px] text-emerald-300 mt-0.5">Online 24/7 · Info Kamar &amp; Booking</p>
+          </div>
+        </div>
+        <button type="button" id="closeChatWidgetBtn" class="p-1 rounded-lg text-gray-300 hover:text-white transition-colors" aria-label="Tutup Chat">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="chatMessages" class="p-4 space-y-3 overflow-y-auto flex-1 bg-rindang-50 text-xs leading-relaxed"></div>
+
+      <div class="px-3 py-2 bg-white border-t border-gray-100 flex gap-1.5 overflow-x-auto">
+        <button type="button" data-chat-quick="Kamar apa saja yang masih kosong dan berapa harganya?" class="shrink-0 px-2.5 py-1 rounded-full bg-coklat-soft text-coklat-tua text-[11px] font-semibold hover:bg-coklat-muda hover:text-white transition-colors">Kamar kosong?</button>
+        <button type="button" data-chat-quick="Apa beda fasilitas Deluxe dan Exclusive?" class="shrink-0 px-2.5 py-1 rounded-full bg-coklat-soft text-coklat-tua text-[11px] font-semibold hover:bg-coklat-muda hover:text-white transition-colors">Deluxe vs Exclusive</button>
+        <button type="button" data-chat-quick="Bagaimana cara booking kamar?" class="shrink-0 px-2.5 py-1 rounded-full bg-coklat-soft text-coklat-tua text-[11px] font-semibold hover:bg-coklat-muda hover:text-white transition-colors">Cara booking</button>
+        <button type="button" data-chat-quick="AC di kamar D05 kurang dingin, bisa dibantu?" class="shrink-0 px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-[11px] font-semibold hover:bg-gray-200 transition-colors">Lapor keluhan</button>
+      </div>
+
+      <form id="chatForm" class="p-3 bg-white border-t border-gray-100 flex gap-2">
+        <input type="text" id="chatInput" placeholder="Tanya harga, stok, fasilitas..." class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:border-coklat-muda" />
+        <button type="submit" class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg bg-coklat-muda hover:bg-coklat-hover text-white text-xs font-bold shadow focus:outline-none focus:ring focus:ring-coklat-muda/50 relative overflow-hidden before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.55)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:[transition:background-position_0s_ease] hover:before:bg-[position:-100%_0,0_0] hover:before:duration-[1500ms] transition-colors">Kirim</button>
+      </form>
+    </div>
+
+    <button type="button" id="toggleChatWidgetBtn" class="ml-auto flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-rindang-900 hover:bg-rindang-800 text-coklat-emas text-xs font-bold shadow-xl border border-coklat-emas/40 transition-all hover:scale-105">
+      <img src="./public/images/logo-icon-transparent-gold.png" alt="" aria-hidden="true" class="h-4 w-auto object-contain shrink-0" />
+      <span>Tanya Kos Rindang</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-rindang-950 text-white px-5 py-3.5 rounded-full shadow-xl border border-coklat-emas/40 flex items-center gap-3 max-w-sm">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-coklat-emas shrink-0"></i>
+    <span id="toastMessage" class="text-xs font-semibold"></span>
+  </div>
+
+  <script>
+    const IS_SPA = false;
+    const STORAGE_KEY = 'kr_units_state_v1';
+    const ADMIN_WA_NUMBER = '6282256699705';
+    const ADMIN_WA_DISPLAY = '+62 822-5669-9705';
+
+    const ROOM_TYPES = [
+      {
+        id: 'TP001',
+        name: 'Ekonomi',
+        price: 750000,
+        totalUnits: 5,
+        image: './public/images/kamar-ekonomi.jpg',
+        tagline: 'Pilihan hemat untuk tinggal praktis dengan dapur umum dan air gratis.',
+        cooling: 'Kipas angin',
+        bathroom: 'Kamar mandi umum',
+        kitchen: 'Dapur umum',
+        entertainment: '—',
+        fridge: '—',
+        balcony: '—',
+        wifi: '—',
+        electricity: 'Listrik gratis',
+        waterGas: 'Air gratis',
+        hasAC: false,
+        hasWifi: false,
+        hasKitchen: false,
+        freeElectricity: true,
+        longestStay: '6 Bulan (data aktif)',
+        facilities: ['Kipas angin', 'Spring bed', 'Lemari', 'Dapur umum', 'Kamar mandi umum', 'Listrik gratis', 'Air gratis', 'CCTV 24 jam', 'Parkiran', 'Lingkungan asri']
+      },
+      {
+        id: 'TP002',
+        name: 'Deluxe',
+        price: 1250000,
+        totalUnits: 26,
+        image: './public/images/kamar-deluxe.jpg',
+        tagline: 'Favorit pekerja kantoran dengan TV kabel dan WiFi gratis.',
+        cooling: 'AC',
+        bathroom: 'WC dalam',
+        kitchen: 'Gas & air tersedia',
+        entertainment: 'TV + TV kabel',
+        fridge: '—',
+        balcony: '—',
+        wifi: 'WiFi gratis',
+        electricity: 'Listrik token masing-masing',
+        waterGas: 'Air & Gas',
+        hasAC: true,
+        hasWifi: true,
+        hasKitchen: false,
+        freeElectricity: false,
+        longestStay: 'Hingga 7 Tahun',
+        facilities: ['Spring bed', 'AC', 'TV', 'TV kabel', 'Lemari', 'WC dalam', 'WiFi gratis', 'Air', 'Gas', 'Listrik token masing-masing', 'CCTV 24 jam', 'Parkiran', 'Lingkungan asri']
+      },
+      {
+        id: 'TP003',
+        name: 'Exclusive',
+        price: 2000000,
+        totalUnits: 15,
+        image: './public/images/kamar-exclusive.jpg',
+        tagline: 'Studio pribadi lengkap: Smart TV, kulkas 2 pintu, dapur mini, dan balkon belakang.',
+        cooling: 'AC',
+        bathroom: 'Kamar mandi dalam',
+        kitchen: 'Dapur mini & peralatan',
+        entertainment: 'Smart TV',
+        fridge: 'Kulkas 2 pintu',
+        balcony: 'Balkon belakang',
+        wifi: 'WiFi gratis',
+        electricity: 'Listrik token masing-masing',
+        waterGas: 'Air & Gas',
+        hasAC: true,
+        hasWifi: true,
+        hasKitchen: true,
+        freeElectricity: false,
+        longestStay: 'Hingga 5 Tahun',
+        facilities: ['Spring bed', 'Smart TV', 'AC', 'Kulkas 2 pintu', 'Dapur mini dan peralatan', 'Kamar mandi dalam', 'Lemari', 'Rak barang', 'Balkon belakang', 'WiFi gratis', 'Air', 'Gas', 'Listrik token masing-masing', 'CCTV 24 jam', 'Parkiran', 'Lingkungan asri']
+      }
+    ];
+
+    function buildDefaultUnits() {
+      const list = [];
+      for (let i = 1; i <= 5; i++) list.push({ code: 'E' + String(i).padStart(2, '0'), typeId: 'TP001', status: i <= 3 ? 'Terisi' : 'Kosong' });
+      for (let i = 1; i <= 26; i++) list.push({ code: 'D' + String(i).padStart(2, '0'), typeId: 'TP002', status: i <= 24 ? 'Terisi' : 'Kosong' });
+      for (let i = 1; i <= 15; i++) list.push({ code: 'X' + String(i).padStart(2, '0'), typeId: 'TP003', status: i <= 13 ? 'Terisi' : 'Kosong' });
+      return list;
+    }
+
+    function loadUnits() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 46) return parsed;
+        }
+      } catch (e) {}
+      return buildDefaultUnits();
+    }
+
+    function saveUnits() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.units)); } catch (e) {}
+    }
+
+    const state = {
+      units: loadUnits(),
+      filterBudget: 'all',
+      filterType: 'all',
+      filterPref: 'all',
+      compareIds: new Set(['TP001', 'TP002', 'TP003']),
+      activeUnitTab: 'all',
+      activeDetailId: null,
+      activePage: 'beranda',
+      lastBookingText: ''
+    };
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+    function getRoomById(id) { return ROOM_TYPES.find((r) => r.id === id); }
+    function getAvailableUnits(typeId) { return state.units.filter((u) => u.typeId === typeId && u.status === 'Kosong'); }
+    function getTotalAvailableCount() { return state.units.filter((u) => u.status === 'Kosong').length; }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none'), 3200);
+    }
+
+    function computeMatchScore(room, budget, prefs) {
+      let score = 50;
+      if (budget && budget > 0) {
+        if (room.price <= budget) {
+          score += 25;
+          const util = room.price / budget;
+          if (util >= 0.7 && util <= 1) score += 8;
+        } else {
+          score -= Math.min(35, Math.round(((room.price - budget) / budget) * 45));
+        }
+      } else {
+        score += 15;
+      }
+      if (prefs.ac) score += room.hasAC ? 10 : -12;
+      if (prefs.wifi) score += room.hasWifi ? 10 : -12;
+      if (prefs.kitchen) score += room.hasKitchen ? 12 : -8;
+      if (prefs.freeElec) score += room.freeElectricity ? 15 : -8;
+      score += getAvailableUnits(room.id).length > 0 ? 5 : -25;
+      return Math.max(15, Math.min(99, score));
+    }
+
+    function updateNavAvailability() {
+      const el = document.getElementById('navAvailableCount');
+      if (el) el.textContent = getTotalAvailableCount() + ' Tersedia';
+    }
+
+    function switchSpaPage(pageKey, scrollTargetId = null) {
+      if (!IS_SPA) return;
+      const valid = ['beranda', 'bandingkan', 'kalkulator', 'peta-unit'];
+      const target = valid.includes(pageKey) ? pageKey : 'beranda';
+      state.activePage = target;
+      valid.forEach((p) => {
+        const el = document.getElementById('page-' + p);
+        if (el) el.classList.toggle('hidden', p !== target);
+      });
+      document.querySelectorAll('header nav a[data-nav-page]').forEach((a) => {
+        const isAct = a.getAttribute('data-nav-page') === target;
+        a.className = isAct
+          ? 'text-coklat-emas font-semibold border-b-2 border-coklat-emas pb-1'
+          : 'hover:text-white transition-colors';
+      });
+      if (scrollTargetId) {
+        setTimeout(() => {
+          const targetEl = document.getElementById(scrollTargetId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+        }, 40);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('roomCatalogGrid');
+      if (!grid) return;
+      const empty = document.getElementById('emptyCatalogState');
+      const resetBtn = document.getElementById('resetCatalogBtn');
+
+      document.querySelectorAll('[data-pill-type]').forEach((btn) => {
+        const active = btn.getAttribute('data-pill-type') === state.filterType;
+        btn.className = active
+          ? 'px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-rindang-900 text-white shadow-sm'
+          : 'px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-coklat-soft text-rindang-900 hover:bg-coklat-muda/25';
+      });
+
+      const filtered = ROOM_TYPES.filter((room) => {
+        if (state.filterType !== 'all' && room.id !== state.filterType) return false;
+        if (state.filterBudget !== 'all' && room.price > Number(state.filterBudget)) return false;
+        if (state.filterPref === 'ac_wifi' && !(room.hasAC && room.hasWifi)) return false;
+        if (state.filterPref === 'dapur_kulkas' && !room.hasKitchen) return false;
+        if (state.filterPref === 'hemat_listrik' && !room.freeElectricity) return false;
+        return true;
+      });
+
+      const hasFilter = state.filterType !== 'all' || state.filterBudget !== 'all' || state.filterPref !== 'all';
+      if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (empty) empty.classList.remove('hidden');
+        return;
+      }
+      if (empty) empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((room) => {
+        const availUnits = getAvailableUnits(room.id);
+        const availCount = availUnits.length;
+        const unitCodes = availCount > 0 ? availUnits.map((u) => u.code).join(', ') : 'Soft-Hold';
+        return `
+          <article class="group bg-white rounded-3xl border border-rindang-900/10 overflow-hidden shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-gray-100 cursor-pointer" data-open-detail="${room.id}">
+              <img src="${room.image}" alt="Kamar Tipe ${room.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold shadow ${availCount > 0 ? 'bg-rindang-900 text-coklat-emas' : 'bg-coklat-muda text-white'}">
+                ${availCount > 0 ? 'Tersedia ' + availCount + ' Unit' : 'Sedang Soft-Hold'}
+              </span>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-center justify-between text-[11px] text-gray-500 mb-1">
+                <span class="font-bold text-coklat-tua">${room.totalUnits} Total Unit</span>
+                <span>Kosong: <strong class="text-rindang-900">${unitCodes}</strong></span>
+              </div>
+              <h3 class="font-display text-xl font-extrabold text-rindang-900 cursor-pointer hover:text-coklat-tua transition-colors" data-open-detail="${room.id}">
+                Kamar Tipe ${room.name}
+              </h3>
+              <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">
+                ${room.tagline}
+              </p>
+              <div class="mt-3.5 pt-3 border-t border-gray-100 flex flex-wrap gap-1.5 text-[11px] font-medium text-gray-600">
+                <span class="px-2.5 py-1 rounded-full bg-coklat-soft text-rindang-900">${room.cooling}</span>
+                <span class="px-2.5 py-1 rounded-full bg-coklat-soft text-rindang-900">${room.bathroom}</span>
+                <span class="px-2.5 py-1 rounded-full bg-rindang-100 text-rindang-900">${room.electricity}</span>
+              </div>
+              <div class="mt-auto pt-4 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-lg font-bold text-rindang-900">${formatRupiah(room.price)}</span>
+                  <span class="text-xs text-gray-500">/bulan</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-open-detail="${room.id}" class="px-3 py-2 rounded-lg border border-rindang-900/20 text-xs font-bold text-rindang-900 hover:bg-rindang-100 transition-colors">Detail</button>
+                  <button type="button" data-open-booking="${room.id}" ${availCount === 0 ? 'disabled' : ''} class="${availCount > 0 ? 'inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-coklat-muda hover:bg-coklat-hover shadow focus:outline-none focus:ring focus:ring-coklat-muda/50 relative overflow-hidden before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.55)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:[transition:background-position_0s_ease] hover:before:bg-[position:-100%_0,0_0] hover:before:duration-[1500ms] transition-colors' : 'px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-200 text-gray-400 cursor-not-allowed transition-colors'}">
+                    Booking Mandiri
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderComparison() {
+      const head = document.getElementById('compareTableHead');
+      const body = document.getElementById('compareTableBody');
+      if (!head || !body) return;
+
+      document.querySelectorAll('[data-compare-toggle]').forEach((btn) => {
+        const id = btn.getAttribute('data-compare-toggle');
+        const room = getRoomById(id);
+        const active = state.compareIds.has(id);
+        btn.textContent = (active ? '✓ ' : '+ ') + room.name;
+        btn.className = active
+          ? 'px-3.5 py-1.5 rounded-full border border-rindang-900 bg-rindang-900 text-white transition-colors'
+          : 'px-3.5 py-1.5 rounded-full border border-rindang-900/20 bg-white text-rindang-900 hover:bg-rindang-100 transition-colors';
+      });
+
+      const selected = ROOM_TYPES.filter((r) => state.compareIds.has(r.id));
+      head.innerHTML = `
+        <tr>
+          <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider text-rindang-900/70 w-52">Spesifikasi</th>
+          ${selected.map((r) => `
+            <th class="py-4 px-5">
+              <div class="font-display text-lg font-extrabold text-rindang-900">${r.name}</div>
+              <div class="text-sm font-bold text-coklat-tua mt-0.5">${formatRupiah(r.price)} <span class="text-xs font-normal text-gray-500">/bln</span></div>
+            </th>
+          `).join('')}
+        </tr>
+      `;
+
+      const rows = [
+        { label: 'Stok Kosong Real-Time', fn: (r) => { const c = getAvailableUnits(r.id).length; return `<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold ${c > 0 ? 'bg-rindang-100 text-rindang-900' : 'bg-coklat-soft text-coklat-tua'}">${c} dari ${r.totalUnits} unit</span>`; } },
+        { label: 'Pendingin Ruang', fn: (r) => r.cooling },
+        { label: 'Kamar Mandi', fn: (r) => r.bathroom },
+        { label: 'Dapur', fn: (r) => r.kitchen },
+        { label: 'Kulkas & Balkon', fn: (r) => (r.fridge === '—' ? '—' : r.fridge + ' & ' + r.balcony) },
+        { label: 'Hiburan & WiFi', fn: (r) => (r.wifi === '—' ? '—' : r.entertainment + ' · ' + r.wifi) },
+        { label: 'Listrik & Utilitas', fn: (r) => r.electricity + ' (' + r.waterGas + ')' },
+        { label: 'Fasilitas Umum', fn: () => 'CCTV 24 jam, Parkiran, Lingkungan asri' },
+        { label: 'Penghuni Terlama', fn: (r) => r.longestStay }
+      ];
+
+      body.innerHTML = rows.map((row) => `
+        <tr class="hover:bg-rindang-50">
+          <td class="py-3.5 px-5 font-semibold text-rindang-900">${row.label}</td>
+          ${selected.map((r) => `<td class="py-3.5 px-5 text-gray-600">${row.fn(r)}</td>`).join('')}
+        </tr>
+      `).join('');
+    }
+
+    function renderCalculatorAndAI() {
+      const budgetEl = document.getElementById('calcBudgetInput');
+      if (!budgetEl) return;
+      const budget = Number(budgetEl.value) || 0;
+      const roomId = document.getElementById('calcRoomSelect').value;
+      const rawDuration = Number(document.getElementById('calcDurationInput').value);
+      const durationErr = document.getElementById('calcDurationError');
+      const tokenWrapper = document.getElementById('tokenEstimateWrapper');
+      const tokenRow = document.getElementById('calcTokenRow');
+      const tokenVal = Math.max(0, Number(document.getElementById('calcTokenInput').value) || 0);
+
+      const room = getRoomById(roomId);
+      const availCount = getAvailableUnits(roomId).length;
+      const validDuration = Number.isFinite(rawDuration) && rawDuration >= 1;
+      durationErr.classList.toggle('hidden', validDuration);
+      const duration = validDuration ? Math.floor(rawDuration) : 1;
+
+      if (room.freeElectricity) {
+        tokenWrapper.classList.add('opacity-50', 'pointer-events-none');
+        tokenRow.classList.add('hidden');
+      } else {
+        tokenWrapper.classList.remove('opacity-50', 'pointer-events-none');
+        tokenRow.classList.remove('hidden');
+      }
+
+      const monthlyToken = room.freeElectricity ? 0 : tokenVal;
+      const total = (room.price + monthlyToken) * duration;
+
+      document.getElementById('calcSelectedTitle').textContent = 'Tipe ' + room.name;
+      document.getElementById('calcStockBadge').textContent = availCount > 0 ? availCount + ' Unit Tersedia' : 'Sedang Soft-Hold';
+      document.getElementById('calcMonthlyRate').textContent = formatRupiah(room.price);
+      document.getElementById('calcDurationDisplay').textContent = duration + ' Bulan';
+      document.getElementById('calcIncludedUtilities').textContent = room.freeElectricity ? 'Listrik & Air Gratis' : 'Air, Gas, WiFi Gratis';
+      document.getElementById('calcTokenTotal').textContent = formatRupiah(monthlyToken * duration);
+      document.getElementById('calcGrandTotal').textContent = validDuration ? formatRupiah(total) : 'Durasi tidak valid';
+
+      const prefs = {
+        ac: document.getElementById('prefAc').checked,
+        wifi: document.getElementById('prefWifi').checked,
+        kitchen: document.getElementById('prefKitchen').checked,
+        freeElec: document.getElementById('prefFreeElec').checked
+      };
+
+      const ranked = ROOM_TYPES.map((r) => ({ room: r, score: computeMatchScore(r, budget, prefs) })).sort((a, b) => b.score - a.score);
+      document.getElementById('aiRecommendationList').innerHTML = ranked.map(({ room: r, score }, idx) => `
+        <div class="p-3.5 rounded-2xl border ${idx === 0 ? 'border-coklat-muda bg-coklat-soft' : 'border-gray-100 bg-rindang-50'} flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-display text-sm font-bold text-rindang-900">${idx + 1}. Tipe ${r.name}</span>
+              ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full bg-rindang-900 text-coklat-emas text-[10px] font-bold">Terbaik</span>' : ''}
+            </div>
+            <p class="text-xs text-gray-500 mt-0.5">${formatRupiah(r.price)}/bln · ${r.cooling} · ${r.bathroom}</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="text-right">
+              <span class="block text-sm font-bold text-coklat-tua">${score}%</span>
+              <span class="block text-[10px] text-gray-400">Match</span>
+            </div>
+            <button type="button" data-select-calc-room="${r.id}" class="px-3.5 py-1.5 rounded-lg bg-white border border-rindang-900/20 text-xs font-bold text-rindang-900 hover:bg-rindang-900 hover:text-white transition-colors">Pilih</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderUnitMap() {
+      const grid = document.getElementById('unitMapGrid');
+      if (!grid) return;
+      document.querySelectorAll('[data-unit-tab]').forEach((tab) => {
+        const active = tab.getAttribute('data-unit-tab') === state.activeUnitTab;
+        tab.className = active
+          ? 'px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-rindang-900 text-white'
+          : 'px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-white text-rindang-900 border border-rindang-900/15 hover:bg-rindang-100';
+      });
+
+      const list = state.activeUnitTab === 'all' ? state.units : state.units.filter((u) => u.typeId === state.activeUnitTab);
+      grid.innerHTML = list.map((u) => {
+        const room = getRoomById(u.typeId);
+        if (u.status === 'Kosong') {
+          return `<button type="button" data-book-unit="${u.code}" data-book-type="${u.typeId}" class="p-2.5 rounded-2xl bg-rindang-100 border-2 border-rindang-900 text-rindang-900 hover:bg-rindang-900 hover:text-coklat-emas transition-all text-center shadow-sm" title="Klik untuk booking ${u.code} (${room.name})"><span class="block text-xs font-bold">${u.code}</span><span class="block text-[10px]">Kosong</span></button>`;
+        }
+        if (u.status === 'Soft-Hold') {
+          return `<div class="p-2.5 rounded-2xl bg-coklat-soft border-2 border-coklat-muda text-coklat-tua text-center" title="Unit ${u.code} Soft-Hold"><span class="block text-xs font-bold">${u.code}</span><span class="block text-[10px]">Hold</span></div>`;
+        }
+        return `<div class="p-2.5 rounded-2xl bg-white border border-gray-200 text-gray-400 text-center cursor-not-allowed" title="Unit ${u.code} terisi"><span class="block text-xs font-semibold">${u.code}</span><span class="block text-[10px]">Terisi</span></div>`;
+      }).join('');
+    }
+
+    function openDetailModal(typeId) {
+      const room = getRoomById(typeId);
+      if (!room) return;
+      state.activeDetailId = typeId;
+      const avail = getAvailableUnits(typeId);
+      document.getElementById('detailModalImg').src = room.image;
+      document.getElementById('detailModalTitle').textContent = 'Tipe ' + room.name + ' (' + room.id + ')';
+      document.getElementById('detailModalMeta').textContent = 'Total ' + room.totalUnits + ' unit · ' + avail.length + ' tersedia · Penghuni terlama: ' + room.longestStay;
+      document.getElementById('detailModalPrice').textContent = formatRupiah(room.price) + ' /bln';
+      document.getElementById('detailModalBadges').innerHTML = `
+        <span class="px-3 py-1 rounded-full bg-rindang-900 text-coklat-emas text-xs font-bold shadow">${room.cooling}</span>
+        <span class="px-3 py-1 rounded-full bg-coklat-muda text-white text-xs font-bold shadow">${room.bathroom}</span>
+      `;
+      document.getElementById('detailModalFacilities').innerHTML = room.facilities.map((f) => `<span class="px-3 py-1 rounded-full bg-coklat-soft text-xs font-medium text-rindang-900">${f}</span>`).join('');
+      document.getElementById('detailModalUnits').innerHTML = avail.length > 0
+        ? avail.map((u) => `<button type="button" data-modal-pick-unit="${u.code}" class="px-3.5 py-1.5 rounded-full bg-rindang-100 border border-rindang-900 text-rindang-900 text-xs font-bold hover:bg-rindang-900 hover:text-coklat-emas transition-colors">Unit ${u.code} — Pilih</button>`).join('')
+        : '<span class="text-xs text-coklat-tua">Saat ini tidak ada unit kosong untuk tipe ini.</span>';
+      document.getElementById('roomDetailModal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function populateBookingUnits(typeId, preferredCode) {
+      const unitSelect = document.getElementById('bookingUnitSelect');
+      const noStockErr = document.getElementById('bookingNoStockError');
+      const submitBtn = document.getElementById('bookingSubmitBtn');
+      const avail = getAvailableUnits(typeId);
+      if (avail.length === 0) {
+        unitSelect.innerHTML = '<option value="">Tidak ada unit kosong</option>';
+        unitSelect.disabled = true;
+        noStockErr.classList.remove('hidden');
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        unitSelect.disabled = false;
+        noStockErr.classList.add('hidden');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        unitSelect.innerHTML = avail.map((u) => `<option value="${u.code}">Kamar ${u.code} — Siap Huni</option>`).join('');
+        if (preferredCode && avail.some((u) => u.code === preferredCode)) unitSelect.value = preferredCode;
+      }
+      updateBookingSummary();
+    }
+
+    function updateBookingSummary() {
+      const room = getRoomById(document.getElementById('bookingTypeSelect').value);
+      const dur = Math.max(1, Number(document.getElementById('bookingDuration').value) || 1);
+      document.getElementById('bookingSummaryTotal').textContent = formatRupiah(room.price * dur);
+    }
+
+    function openBookingModal(typeId = 'TP002', unitCode = null) {
+      document.getElementById('bookingForm').classList.remove('hidden');
+      document.getElementById('bookingSuccessView').classList.add('hidden');
+      document.getElementById('bookingTypeSelect').value = typeId;
+      const checkin = document.getElementById('bookingCheckin');
+      if (!checkin.value) checkin.value = new Date(Date.now() + 3 * 86400000).toISOString().split('T')[0];
+      populateBookingUnits(typeId, unitCode);
+      document.getElementById('bookingModal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function classifyAndReply(input) {
+      const q = input.toLowerCase();
+      if (['resep', 'masak', 'politik', 'presiden', 'kripto', 'bitcoin', 'saham', 'cuaca'].some((k) => q.includes(k))) {
+        return { intent: 'lainnya_out_of_context', text: 'Maaf, saya adalah Asisten khusus Kos Rindang Tarakan. Saya hanya membantu informasi kamar, fasilitas, simulasi biaya, booking mandiri, dan keluhan fasilitas kos.' };
+      }
+      if (['rusak', 'bocor', 'mati', 'keluhan', 'komplain', 'dingin', 'lapor'].some((k) => q.includes(k))) {
+        return { intent: 'keluhan_fasilitas', text: 'Terima kasih atas laporannya. Keluhan Anda telah dicatat sebagai tiket prioritas untuk Admin PMS Kos Rindang Tarakan.' };
+      }
+      if (['booking', 'pesan', 'sewa', 'cara', 'bayar', 'simulasi', 'hold'].some((k) => q.includes(k))) {
+        return { intent: 'simulasi_dan_pemesanan', text: 'Buka halaman Kalkulator atau Peta Unit, pilih unit kosong (saat ini tersedia ' + getTotalAvailableCount() + ' unit), lalu klik Booking Mandiri untuk mengunci stok sementara (Soft-Hold).' };
+      }
+      const e = getAvailableUnits('TP001').map((u) => u.code).join(', ') || 'penuh';
+      const d = getAvailableUnits('TP002').map((u) => u.code).join(', ') || 'penuh';
+      const x = getAvailableUnits('TP003').map((u) => u.code).join(', ') || 'penuh';
+      return { intent: 'tanya_info_kamar', text: 'Tersedia ' + getTotalAvailableCount() + ' unit: Ekonomi Rp 750.000/bln (' + e + '), Deluxe Rp 1.250.000/bln (' + d + '), dan Exclusive Rp 2.000.000/bln (' + x + '). Semua dilengkapi CCTV 24 jam, parkiran, dan lingkungan asri.' };
+    }
+
+    function appendChatMessage(sender, text, intentBadge = null) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+      div.innerHTML = sender === 'user'
+        ? `<div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-rindang-900 text-white">${text}</div>`
+        : `<div class="max-w-[86%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-rindang-900/15 text-gray-700 shadow-sm">${intentBadge ? '<span class="inline-block mb-1 px-2 py-0.5 rounded-full bg-coklat-soft text-coklat-tua text-[10px] font-bold">Intent: ' + intentBadge + '</span><br/>' : ''}<span>${text}</span></div>`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateNavAvailability();
+      renderCatalog();
+      renderComparison();
+      renderCalculatorAndAI();
+      renderUnitMap();
+      appendChatMessage('bot', 'Halo! Selamat datang di Kos Rindang Tarakan. Tanyakan stok kamar kosong, perbandingan fasilitas, simulasi biaya, atau cara booking mandiri ya.');
+      if (window.lucide) window.lucide.createIcons();
+
+      if (IS_SPA) {
+        const initHash = (window.location.hash || '#/beranda').replace('#/', '').split('#')[0];
+        switchSpaPage(initHash || 'beranda');
+        window.addEventListener('hashchange', () => {
+          const h = (window.location.hash || '#/beranda').replace('#/', '').split('#')[0];
+          switchSpaPage(h || 'beranda');
+        });
+        document.querySelectorAll('[data-nav-page]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            const p = el.getAttribute('data-nav-page');
+            window.location.hash = '#/' + p;
+            switchSpaPage(p);
+          });
+        });
+        document.querySelectorAll('[data-nav-kamar]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.hash = '#/beranda';
+            switchSpaPage('beranda', 'kamar');
+          });
+        });
+      }
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((el) => el.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
+
+      const quickForm = document.getElementById('quickRecommendForm');
+      if (quickForm) {
+        quickForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.filterBudget = document.getElementById('quickBudget').value;
+          state.filterType = document.getElementById('quickType').value;
+          state.filterPref = document.getElementById('quickPref').value;
+          renderCatalog();
+          const k = document.getElementById('kamar');
+          if (k) k.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      document.querySelectorAll('[data-pill-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filterType = btn.getAttribute('data-pill-type');
+          const qt = document.getElementById('quickType');
+          if (qt) qt.value = state.filterType;
+          renderCatalog();
+        });
+      });
+
+      const resetCatalog = () => {
+        state.filterBudget = 'all'; state.filterType = 'all'; state.filterPref = 'all';
+        ['quickBudget', 'quickType', 'quickPref'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = 'all'; });
+        renderCatalog();
+      };
+      ['resetCatalogBtn', 'emptyCatalogResetBtn'].forEach((id) => {
+        const el = document.getElementById(id); if (el) el.addEventListener('click', resetCatalog);
+      });
+
+      const catalogGrid = document.getElementById('roomCatalogGrid');
+      if (catalogGrid) {
+        catalogGrid.addEventListener('click', (e) => {
+          const bookBtn = e.target.closest('[data-open-booking]');
+          if (bookBtn) { openBookingModal(bookBtn.getAttribute('data-open-booking')); return; }
+          const det = e.target.closest('[data-open-detail]');
+          if (det) openDetailModal(det.getAttribute('data-open-detail'));
+        });
+      }
+
+      document.querySelectorAll('[data-compare-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-compare-toggle');
+          if (state.compareIds.has(id)) {
+            if (state.compareIds.size <= 1) { showToast('Minimal 1 tipe kamar harus tampil.'); return; }
+            state.compareIds.delete(id);
+          } else state.compareIds.add(id);
+          renderComparison();
+        });
+      });
+
+      ['calcBudgetInput', 'calcRoomSelect', 'calcDurationInput', 'calcTokenInput', 'prefAc', 'prefWifi', 'prefKitchen', 'prefFreeElec'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', renderCalculatorAndAI);
+        el.addEventListener('change', renderCalculatorAndAI);
+      });
+
+      const aiRecList = document.getElementById('aiRecommendationList');
+      if (aiRecList) {
+        aiRecList.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-select-calc-room]');
+          if (!btn) return;
+          document.getElementById('calcRoomSelect').value = btn.getAttribute('data-select-calc-room');
+          renderCalculatorAndAI();
+          showToast('Tipe kamar dipilih ke kalkulator simulasi.');
+        });
+      }
+
+      const calcBookBtn = document.getElementById('calcBookNowBtn');
+      if (calcBookBtn) {
+        calcBookBtn.addEventListener('click', () => {
+          const dur = Number(document.getElementById('calcDurationInput').value);
+          if (!Number.isFinite(dur) || dur < 1) { showToast('Durasi sewa minimal 1 bulan.'); return; }
+          document.getElementById('bookingDuration').value = Math.floor(dur);
+          openBookingModal(document.getElementById('calcRoomSelect').value);
+        });
+      }
+
+      document.querySelectorAll('[data-unit-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => { state.activeUnitTab = tab.getAttribute('data-unit-tab'); renderUnitMap(); });
+      });
+      const unitGrid = document.getElementById('unitMapGrid');
+      if (unitGrid) {
+        unitGrid.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-book-unit]');
+          if (btn) openBookingModal(btn.getAttribute('data-book-type'), btn.getAttribute('data-book-unit'));
+        });
+      }
+
+      document.getElementById('closeDetailModalBtn').addEventListener('click', () => document.getElementById('roomDetailModal').classList.add('hidden'));
+      document.getElementById('detailModalUnits').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-modal-pick-unit]');
+        if (!btn) return;
+        document.getElementById('roomDetailModal').classList.add('hidden');
+        openBookingModal(state.activeDetailId, btn.getAttribute('data-modal-pick-unit'));
+      });
+      document.getElementById('detailModalCalcBtn').addEventListener('click', () => {
+        document.getElementById('roomDetailModal').classList.add('hidden');
+        if (IS_SPA) {
+          const sel = document.getElementById('calcRoomSelect');
+          if (sel) sel.value = state.activeDetailId;
+          renderCalculatorAndAI();
+          window.location.hash = '#/kalkulator';
+          switchSpaPage('kalkulator');
+        } else {
+          window.location.href = 'kalkulator.html';
+        }
+      });
+      document.getElementById('detailModalBookBtn').addEventListener('click', () => {
+        document.getElementById('roomDetailModal').classList.add('hidden');
+        openBookingModal(state.activeDetailId);
+      });
+
+      ['openBookingHeaderBtn', 'ctaBannerBookBtn', 'footerBookingBtn'].forEach((id) => {
+        const el = document.getElementById(id); if (el) el.addEventListener('click', () => openBookingModal('TP002'));
+      });
+      document.getElementById('closeBookingModalBtn').addEventListener('click', () => document.getElementById('bookingModal').classList.add('hidden'));
+      document.getElementById('bookingTypeSelect').addEventListener('change', (e) => populateBookingUnits(e.target.value));
+      document.getElementById('bookingDuration').addEventListener('input', updateBookingSummary);
+
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const typeId = document.getElementById('bookingTypeSelect').value;
+        const unitCode = document.getElementById('bookingUnitSelect').value;
+        const name = document.getElementById('bookingName').value.trim();
+        const phone = document.getElementById('bookingPhone').value.trim();
+        const checkin = document.getElementById('bookingCheckin').value;
+        const dur = Number(document.getElementById('bookingDuration').value);
+        if (!unitCode || !name || !phone || !checkin || !Number.isFinite(dur) || dur < 1) {
+          showToast('Lengkapi seluruh kolom booking dengan durasi minimal 1 bulan.'); return;
+        }
+        const unitObj = state.units.find((u) => u.code === unitCode);
+        if (!unitObj || unitObj.status !== 'Kosong') {
+          showToast('Unit sudah tidak tersedia.'); populateBookingUnits(typeId); return;
+        }
+        unitObj.status = 'Soft-Hold';
+        saveUnits();
+        const room = getRoomById(typeId);
+        const refCode = 'KRT-' + Date.now().toString().slice(-5);
+        const totalRp = formatRupiah(room.price * dur);
+        state.lastBookingText = `Halo Admin Kos Rindang Tarakan, saya ${name} (${phone}) mengajukan Booking Soft-Hold #${refCode} untuk Kamar ${unitCode} (Tipe ${room.name}), mulai ${checkin} selama ${dur} bulan. Estimasi: ${totalRp}.`;
+        const openWaLink = document.getElementById('openWaConfirmLink');
+        if (openWaLink) openWaLink.href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(state.lastBookingText)}`;
+        document.getElementById('bookingSuccessDetail').textContent = `Kode #${refCode} · Kamar ${unitCode} (${room.name}) atas nama ${name} untuk ${dur} bulan (${totalRp}).`;
+        document.getElementById('bookingForm').classList.add('hidden');
+        document.getElementById('bookingSuccessView').classList.remove('hidden');
+        updateNavAvailability(); renderCatalog(); renderComparison(); renderCalculatorAndAI(); renderUnitMap();
+        showToast('Kamar ' + unitCode + ' berhasil ditahan (Soft-Hold).');
+      });
+
+      document.getElementById('copyWaConfirmBtn').addEventListener('click', () => { copyTextSafe(state.lastBookingText); showToast('Pesan konfirmasi WhatsApp disalin!'); });
+      document.getElementById('bookingDoneBtn').addEventListener('click', () => document.getElementById('bookingModal').classList.add('hidden'));
+
+      ['roomDetailModal', 'bookingModal'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', (e) => { if (e.target === el) el.classList.add('hidden'); });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('roomDetailModal').classList.add('hidden');
+          document.getElementById('bookingModal').classList.add('hidden');
+        }
+      });
+
+      const toggleChat = (forceOpen) => {
+        const panel = document.getElementById('chatWidgetPanel');
+        if (forceOpen === true) panel.classList.remove('hidden');
+        else panel.classList.toggle('hidden');
+      };
+      document.getElementById('toggleChatWidgetBtn').addEventListener('click', () => toggleChat());
+      ['ctaBannerChatBtn', 'footerChatBtn'].forEach((id) => {
+        const el = document.getElementById(id); if (el) el.addEventListener('click', () => toggleChat(true));
+      });
+      document.getElementById('closeChatWidgetBtn').addEventListener('click', () => document.getElementById('chatWidgetPanel').classList.add('hidden'));
+
+      const sendChat = (msg) => {
+        const clean = msg.trim(); if (!clean) return;
+        appendChatMessage('user', clean);
+        const res = classifyAndReply(clean);
+        setTimeout(() => appendChatMessage('bot', res.text, res.intent), 220);
+      };
+      document.getElementById('chatForm').addEventListener('submit', (e) => {
+        e.preventDefault(); const inp = document.getElementById('chatInput'); sendChat(inp.value); inp.value = '';
+      });
+      document.querySelectorAll('[data-chat-quick]').forEach((btn) => btn.addEventListener('click', () => sendChat(btn.getAttribute('data-chat-quick'))));
+    });
+  </script>
+</body>
+</html>

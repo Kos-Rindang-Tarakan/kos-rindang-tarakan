@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tkt_301",
+    "sender_contact": "sess_web_9b7d2c4a-1e8b-4a31-9c2d-7f1a4e8c0301",
+    "message": "Keran air di kamar mandi lantai 2 netes terus sejak pagi, mohon dibantu cek teknisi.",
+    "priority": "HIGH",
+    "category": "keluhan_fasilitas",
+    "room_number": null,
+    "summary": "Keran air kamar mandi lantai 2 bocor terus sejak pagi.",
+    "status": "OPEN",
+    "resolved_at": null,
+    "created_at": "2026-12-06T08:30:00Z"
+  },
+  {
+    "id": "tkt_302",
+    "sender_contact": "sess_web_4f18e6b2-3c74-4d90-a512-8c6d1b2e0302",
+    "message": "AC kamar Tipe Deluxe kurang dingin saat malam hari, sepertinya perlu cuci filter.",
+    "priority": "MEDIUM",
+    "category": "keluhan_fasilitas",
+    "room_number": "D04",
+    "summary": "AC kamar kurang dingin saat malam hari, perlu pengecekan filter.",
+    "status": "OPEN",
+    "resolved_at": null,
+    "created_at": "2026-12-06T19:45:00Z"
+  },
+  {
+    "id": "tkt_298",
+    "sender_contact": "sess_web_7c31a9d5-6a20-4f88-b419-2e5a9d7c0298",
+    "message": "Lampu koridor depan parkiran belakang berkedip saat hujan.",
+    "priority": "HIGH",
+    "category": "keluhan_fasilitas",
+    "room_number": null,
+    "summary": "Lampu koridor depan parkiran belakang berkedip saat hujan.",
+    "status": "RESOLVED",
+    "resolved_at": "2026-12-04T09:15:00Z",
+    "created_at": "2026-12-03T17:15:00Z"
+  }
+]

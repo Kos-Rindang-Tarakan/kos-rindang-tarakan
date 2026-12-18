@@ -1,0 +1,22 @@
+{
+  "nama_model": "Holt-Winters aditif, periode musiman 12 bulan, tanpa tren",
+  "tanggal_dibuat": "2026-12-14",
+  "data_terakhir": "2026-11",
+  "horizon_ramalan_bulan": 6,
+  "jumlah_kamar": {
+    "Ekonomi": 5,
+    "Deluxe": 26,
+    "Exclusive": 15
+  },
+  "versi_python": "3.13.18",
+  "versi_statsmodels": "0.15.0",
+  "versi_pandas": "2.2.3",
+  "versi_numpy": "2.4.6",
+  "hasil_uji_bergulir_mae_poin_persen": {
+    "Holt-Winters": 1.26,
+    "Musiman naif": 1.67,
+    "Nilai terakhir": 9.28,
+    "Rata-rata 3 bulan": 12.17
+  },
+  "catatan": "Prototipe berbasis data sintetik (36 bulan). Pola musiman dibuat dengan mengulang pola 12 bulan terakhir, sehingga hasil tidak mencerminkan kondisi nyata Kost Rindang."
+}

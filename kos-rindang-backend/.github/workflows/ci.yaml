@@ -1,0 +1,89 @@
+name: CI Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+    paths-ignore:
+      - README.md
+      - AGENTS.md
+      - docs/**
+      - docker-compose*
+
+  pull_request:
+    paths-ignore:
+      - README.md
+      - AGENTS.md
+      - docs/**
+      - docker-compose*
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    # Repository integration tests create/migrate a *_test database here
+    # (see src/test/preload.ts); existing dummy env already matches.
+    services:
+      postgres:
+        image: postgres:19-alpine
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_pass
+          POSTGRES_DB: ci_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci_user -d ci_db"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    # Dummy CI-only values: satisfy config validation; no real secrets.
+    env:
+      NODE_ENV: test
+      PORT: "3001"
+      COOKIE_SECRET: ci-cookie-secret-at-least-32-chars-long
+      BETTER_AUTH_SECRET: ci-better-auth-secret-32-chars-min
+      BETTER_AUTH_URL: http://localhost:3001
+      ADMIN_PASSWORD: ci-admin-password
+      ADMIN_NAME: CI Admin
+      ADMIN_EMAIL: ci-admin@example.com
+      ADMIN_WHATSAPP_NUMBER: "6281234567890"
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_USER: ci_user
+      DB_PASSWORD: ci_pass
+      DB_NAME: ci_db
+      DB_URL: postgres://ci_user:ci_pass@127.0.0.1:5432/ci_db
+      S3_ENDPOINT: http://127.0.0.1:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: ci-bucket
+      S3_ACCESS_KEY_ID: ci-access-key
+      S3_SECRET_ACCESS_KEY: ci-secret-key
+      S3_PUBLIC_BASE_URL: http://127.0.0.1:9000/ci-bucket
+      AI_SERVICE_URL: http://ai.test
+      WAHA_BASE_URL: http://127.0.0.1:3000
+      WAHA_API_KEY: ci-waha-api-key
+      WHATSAPP_WEBHOOK_URL: http://host.docker.internal:3001/api/v1/webhook/whatsapp
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Install Dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Format Check
+        run: bun run fmt:check
+      - name: Linting
+        run: bun run lint
+      - name: Type Check
+        run: bun run type:check
+      - name: Test
+        run: bun run test

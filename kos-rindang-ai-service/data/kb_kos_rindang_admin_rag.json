@@ -1,0 +1,161 @@
+{
+  "metadata": {
+    "project": "Kos Rindang Tarakan — Admin WhatsApp Assistant Knowledge Base",
+    "team_id": "A26-CS003",
+    "collection_name": "kos_rindang_admin_kb_v1",
+    "data_source_primary": "Kost_Rindang.xlsx (update 2026-11-18), Project Plan A26-CS003, dan spesifikasi API Backend Express (kos-rindang-api-spec)",
+    "notes": "Basis pengetahuan khusus Admin. Hanya memuat data tetap dan panduan fitur Panel Admin PMS. Data yang selalu berubah (stok, booking, tiket, KPI, prediksi, ulasan, harga add-ons) TIDAK disimpan di sini dan wajib dikirim Backend melalui field 'information'. data_status='VERIFIED_UMKM' bersumber dari data primer UMKM; data_status='SISTEM_PMS' bersumber dari spesifikasi API Backend dan Project Plan."
+  },
+  "documents": [
+    {
+      "doc_id": "ADM-PROFIL-001",
+      "title": "Profil Umum dan Jumlah Kamar Kos Rindang Tarakan",
+      "category": "profil_umkm",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Kos Rindang Tarakan adalah UMKM kos bulanan di Tarakan, Kalimantan Utara, dengan target utama pekerja kantoran. Kos Rindang memiliki total 46 unit kamar dalam 3 tipe kamar: Tipe Ekonomi 5 kamar (E01 sampai E05, Rp750.000 per bulan), Tipe Deluxe 26 kamar (D01 sampai D26, Rp1.250.000 per bulan), dan Tipe Exclusive 15 kamar (X01 sampai X15, Rp2.000.000 per bulan). Fasilitas umum meliputi CCTV 24 jam, area parkiran, dan lingkungan asri. Angka tersebut adalah data tetap per 18 November 2026. Jika Admin mengubah tipe kamar, harga, atau total unit melalui menu Master Data Kamar, data terbaru berasal dari data real-time Backend. Jumlah kamar kosong dan terisi selalu berubah sehingga tidak tercatat di dokumen ini."
+    },
+    {
+      "doc_id": "ADM-ROOM-TP001",
+      "title": "Data Tetap Kamar Tipe Ekonomi (TP001)",
+      "category": "tipe_kamar",
+      "room_type_id": "TP001",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Tipe Ekonomi (ID: TP001) adalah tipe kamar paling ekonomis dengan harga sewa Rp750.000 per bulan dan total 5 kamar (E01 sampai E05). Fasilitas dalam kamar: kipas angin, spring bed, dan lemari. Fasilitas bersama: dapur umum dan kamar mandi umum. Utilitas sudah termasuk listrik gratis dan air gratis (tanpa token terpisah), ditambah akses CCTV 24 jam, parkiran, dan lingkungan asri."
+    },
+    {
+      "doc_id": "ADM-ROOM-TP002",
+      "title": "Data Tetap Kamar Tipe Deluxe (TP002)",
+      "category": "tipe_kamar",
+      "room_type_id": "TP002",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Tipe Deluxe (ID: TP002) adalah tipe kamar terpopuler dengan harga sewa Rp1.250.000 per bulan dan total 26 kamar (D01 sampai D26). Fasilitas dalam kamar: spring bed, lemari, AC, TV, TV kabel, dan WC dalam. Utilitas: WiFi gratis, air, gas, serta listrik token masing-masing penghuni, ditambah akses CCTV 24 jam, parkiran, dan lingkungan asri."
+    },
+    {
+      "doc_id": "ADM-ROOM-TP003",
+      "title": "Data Tetap Kamar Tipe Exclusive (TP003)",
+      "category": "tipe_kamar",
+      "room_type_id": "TP003",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Tipe Exclusive (ID: TP003) adalah tipe kamar paling lengkap dengan harga sewa Rp2.000.000 per bulan dan total 15 kamar (X01 sampai X15). Fasilitas dalam kamar: spring bed, lemari, rak barang, AC, Smart TV, kulkas 2 pintu, dapur mini beserta peralatannya, kamar mandi dalam, dan balkon belakang. Utilitas: WiFi gratis, air, gas, serta listrik token masing-masing penghuni, ditambah akses CCTV 24 jam, parkiran, dan lingkungan asri."
+    },
+    {
+      "doc_id": "ADM-LOKASI-RULES-001",
+      "title": "Alamat dan Tata Tertib Kos Rindang Tarakan",
+      "category": "tata_tertib",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "VERIFIED_UMKM",
+      "last_updated": "2026-11-18",
+      "content": "Alamat lengkap Kos Rindang Tarakan: Jl. Ladang II, Pamusian, Kec. Tarakan Tengah, Kota Tarakan, Kalimantan Utara. Kategori penghuni (putra/putri/campur): [KONFIRMASI PIC UMKM]. Tata tertib utama: (1) tamu menginap wajib melapor ke Admin; (2) jatuh tempo pembayaran sewa tergantung persetujuan dengan Admin."
+    },
+    {
+      "doc_id": "ADM-AUTH-001",
+      "title": "Login dan Sesi Panel Admin PMS",
+      "category": "fitur_admin",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Panel Admin PMS di website https://kosrindangtarakan.web.id hanya dapat diakses setelah login dengan email dan password akun Admin (role ADMIN). Admin dapat mengecek sesi aktif dan logout untuk mengakhiri sesi. Semua aksi Admin (Manajemen Booking PMS, Ulasan dan Sentimen, Tiket Keluhan, Analitik Bisnis, dan Master Data Kamar dan Add-ons) ditolak jika Admin belum login (Authentication required) atau akun bukan Admin (Admin access required). Jika login gagal berulang kali, sistem membatasi percobaan sementara (Too many requests), jadi tunggu beberapa saat sebelum mencoba lagi. Asisten WhatsApp tidak pernah meminta atau menyimpan password Admin."
+    },
+    {
+      "doc_id": "ADM-BOOKING-001",
+      "title": "Manajemen Booking PMS: Daftar, Setujui (Approve), dan Tolak (Reject)",
+      "category": "fitur_admin",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Menu Manajemen Booking PMS menampilkan seluruh pengajuan booking beserta kode booking (format KRT-YYYYMMDD-NNN), nama dan nomor WhatsApp customer, pekerjaan, tipe kamar, tanggal check-in, durasi sewa, dan estimasi total biaya. Daftar dapat difilter berdasarkan status: PENDING_SOFT_HOLD (menunggu validasi Admin), APPROVED (disetujui, penghuni aktif), REJECTED (ditolak), dan COMPLETED (masa sewa selesai). Alur validasi: (1) customer mengajukan booking mandiri di website sehingga berstatus PENDING_SOFT_HOLD, stok kamar ditahan sementara (soft-hold) sampai batas waktu soft-hold, dan customer diarahkan mengonfirmasi pembayaran ke WhatsApp Admin; (2) pembayaran dilakukan di luar sistem (transfer, QRIS, atau tunai); (3) setelah pembayaran terverifikasi, Admin menekan Setujui (Approve) dan dapat menambahkan catatan admin, misalnya 'Transfer DP terverifikasi', lalu status menjadi APPROVED dan stok kamar otomatis berkurang 1 unit secara atomik (klik ganda tidak memotong stok dua kali); (4) jika tidak ada konfirmasi pembayaran sampai batas soft-hold atau pengajuan tidak valid, Admin menekan Tolak (Reject) dengan mengisi alasan, lalu status menjadi REJECTED dan slot soft-hold dilepaskan kembali ke stok."
+    },
+    {
+      "doc_id": "ADM-BOOKING-SELESAI-001",
+      "title": "Tandai Masa Sewa Selesai (COMPLETED)",
+      "category": "fitur_admin",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Ketika masa sewa penghuni berakhir, Admin menandai booking sebagai Selesai (COMPLETED) di menu Manajemen Booking PMS. Hanya booking berstatus APPROVED yang dapat diselesaikan; status lain ditolak sistem dengan pesan 'Hanya pemesanan berstatus APPROVED yang dapat diselesaikan'. Setelah booking COMPLETED, penghuni dapat mengirim satu ulasan pasca-sewa (rating 1 sampai 5 dan komentar) di website menggunakan kode booking-nya. Ulasan tidak dapat dikirim sebelum masa sewa selesai, dan setiap kode booking hanya dapat mengirim satu ulasan."
+    },
+    {
+      "doc_id": "ADM-ULASAN-001",
+      "title": "Ulasan Pasca-Sewa dan Analisis Sentimen (Internal Admin)",
+      "category": "fitur_admin",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Menu Ulasan dan Sentimen hanya untuk Admin dan tidak ditampilkan di halaman publik. Setiap ulasan dari penghuni yang masa sewanya COMPLETED otomatis diklasifikasikan oleh AI menjadi POSITIF atau NEGATIF beserta skor keyakinan (confidence). Menu ini menampilkan ringkasan (total ulasan, jumlah positif, jumlah negatif, persentase positif) dan daftar ulasan (kode booking, tipe kamar, rating, komentar, label sentimen, dan confidence). Hasil sentimen juga ditampilkan di Dasbor Analitik Streamlit untuk evaluasi layanan. Ulasan NEGATIF sebaiknya dijadikan prioritas perbaikan fasilitas atau layanan. Jumlah dan persentase ulasan selalu berubah sehingga hanya tersedia dari data real-time Backend."
+    },
+    {
+      "doc_id": "ADM-TIKET-001",
+      "title": "Tiket Eskalasi Keluhan Fasilitas",
+      "category": "fitur_admin",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Ketika penghuni melaporkan kendala fasilitas (misalnya AC, WiFi, air, token listrik, atau kerusakan elektronik dan furnitur) melalui chatbot web atau WhatsApp, sistem otomatis membuat tiket keluhan berprioritas tinggi. Menu Tiket Keluhan menampilkan kanal asal (WEB atau WHATSAPP), kontak pengirim, isi keluhan, waktu dibuat, dan status: OPEN (belum ditangani) atau RESOLVED (selesai). Setelah perbaikan selesai, Admin menandai tiket Selesai (RESOLVED); tiket yang sudah RESOLVED tidak dapat diselesaikan ulang. Sebelum perbaikan, Admin disarankan menghubungi penghuni untuk memastikan nomor kamar dan detail kendala."
+    },
+    {
+      "doc_id": "ADM-ANALITIK-001",
+      "title": "Analitik Bisnis: Ringkasan KPI, Prediksi Okupansi, dan Dasbor Streamlit",
+      "category": "fitur_admin",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Menu Analitik Bisnis menyediakan: (1) Ringkasan KPI Okupansi dan Operasional PMS, berisi total kamar, kamar terisi, kamar tersedia, tingkat okupansi (persen), jumlah booking pending, jumlah tiket keluhan terbuka, dan persentase sentimen positif; (2) Prediksi Okupansi Bulanan (Time-Series Forecasting) untuk beberapa bulan ke depan, berisi riwayat okupansi bulanan serta prediksi okupansi dengan batas bawah dan batas atas, dan nama model yang dipakai tercantum pada data prediksi (misalnya SARIMA); (3) Dasbor Analitik Bisnis Streamlit di Panel Admin dengan filter bulan dan tipe kamar, grafik KPI dan forecasting, serta fitur unggah CSV (file selain CSV atau kolom yang rusak ditolak dengan pesan error). Semua angka KPI dan prediksi selalu berubah sehingga hanya tersedia dari data real-time Backend."
+    },
+    {
+      "doc_id": "ADM-MASTER-KAMAR-001",
+      "title": "Master Data Tipe Kamar: Tambah, Ubah, dan Hapus",
+      "category": "fitur_admin",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Menu Master Data Kamar memungkinkan Admin menambah tipe kamar baru, memperbarui data tipe kamar (nama, deskripsi, harga bulanan, total unit, daftar fasilitas, thumbnail, dan galeri foto), serta menghapus tipe kamar. Foto kamar diunggah melalui tautan unggah sementara yang berlaku 15 menit. Aturan validasi: (1) nama tipe kamar harus unik; (2) total unit baru tidak boleh lebih kecil dari jumlah unit yang sedang terisi dan soft-hold; (3) tipe kamar yang masih memiliki riwayat pemesanan aktif maupun historis tidak dapat dihapus. Perubahan harga, fasilitas, dan foto tampil di Katalog publik website."
+    },
+    {
+      "doc_id": "ADM-MASTER-ADDON-001",
+      "title": "Master Data Fasilitas Tambahan (Add-ons)",
+      "category": "fitur_admin",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Menu Master Data Add-ons memungkinkan Admin menambah, memperbarui (nama, harga, dan satuan harga, misalnya per hari), dan menghapus fasilitas tambahan seperti Extra Bed. Nama add-on harus unik, dan add-on yang sudah terikat pada data pemesanan tidak dapat dihapus. Add-ons dipakai customer di Kalkulator Biaya dan saat mengajukan booking. Daftar dan harga add-ons terbaru tersimpan di database Backend sehingga hanya tersedia dari data real-time Backend; harga add-ons di basis pengetahuan masih [KONFIRMASI PIC UMKM]."
+    },
+    {
+      "doc_id": "ADM-FITUR-PUBLIK-001",
+      "title": "Fitur Website Publik untuk Customer",
+      "category": "fitur_publik",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Fitur yang dapat diakses customer tanpa login di https://kosrindangtarakan.web.id: (1) Katalog tipe kamar dengan harga, fasilitas, dan stok real-time; (2) detail tipe kamar beserta galeri foto; (3) perbandingan 2 sampai 3 tipe kamar berdampingan; (4) Kalkulator estimasi biaya sewa dan add-ons (durasi minimal 1 bulan); (5) rekomendasi tipe kamar berbasis AI sesuai anggaran dan preferensi fasilitas, lengkap dengan Match Score; (6) pengajuan booking mandiri dengan soft-hold dan tautan konfirmasi ke WhatsApp Admin, yang otomatis ditolak jika stok tipe kamar habis; (7) lacak status booking dengan kode booking; (8) kirim ulasan pasca-sewa setelah masa sewa selesai; (9) chatbot AI di web dan WhatsApp yang menjawab info kamar dan pemesanan, menolak pertanyaan di luar topik, dan meneruskan keluhan fasilitas menjadi tiket Admin."
+    },
+    {
+      "doc_id": "ADM-DATA-REALTIME-001",
+      "title": "Kebijakan Data Real-Time untuk Asisten Admin",
+      "category": "kebijakan_data",
+      "room_type_id": "ALL",
+      "intent_scope": ["admin_whatsapp"],
+      "data_status": "SISTEM_PMS",
+      "last_updated": "2026-12-12",
+      "content": "Data berikut selalu berubah dan tidak disimpan di basis pengetahuan asisten Admin: stok kamar kosong, unit soft-hold, kamar terisi, daftar dan status booking, tiket keluhan, ringkasan KPI dan tingkat okupansi, prediksi okupansi, ringkasan dan daftar ulasan atau sentimen, serta daftar dan harga add-ons. Data tersebut hanya dapat dijawab jika dikirim Backend sebagai data real-time bersama pertanyaan Admin. Jika data tidak tersedia, asisten meminta Admin mengecek langsung di Panel Admin https://kosrindangtarakan.web.id."
+    }
+  ]
+}

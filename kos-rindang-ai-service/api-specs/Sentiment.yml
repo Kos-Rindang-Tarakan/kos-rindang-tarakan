@@ -1,0 +1,68 @@
+info:
+  name: Sentiment
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/ai/sentiment"
+  body:
+    type: json
+    data: |-
+      {
+        "review_text": "Kamar Deluxe bersih, AC dingin banget, WiFi lancar buat WFH, dan admin ramah.",
+        "booking_id": "BK_2026_001",
+        "booking_status": "Completed",
+        "room_type": "Deluxe"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: "200"
+    request:
+      url: "{{baseUrl}}/api/v1/ai/sentiment"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "review_text": "Kamar Deluxe bersih, AC dingin banget, WiFi lancar buat WFH, dan admin ramah.",
+            "booking_id": "BK_2026_001",
+            "booking_status": "Completed",
+            "room_type": "Deluxe"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: date
+          value: Tue, 08 Dec 2026 14:02:35 GMT
+        - name: server
+          value: uvicorn
+        - name: content-length
+          value: "187"
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "booking_id": "BK_2026_001",
+            "room_type": "Deluxe",
+            "sentiment": "Positif",
+            "label_id": 1,
+            "confidence": 0.9743,
+            "scores": {
+              "Negatif": 0.0257,
+              "Positif": 0.9743
+            },
+            "model": "linearsvc",
+            "latency_ms": 9.76
+          }

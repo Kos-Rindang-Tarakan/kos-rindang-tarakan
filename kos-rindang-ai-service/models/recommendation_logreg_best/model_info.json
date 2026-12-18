@@ -1,0 +1,59 @@
+{
+  "nama_model": "Logistic Regression (Standar vs Exclusive)",
+  "tanggal_dibuat": "2026-12-08",
+  "versi_python": "3.13.18",
+  "versi_sklearn": "1.6.1",
+  "fitur_kategori": [
+    "Kategori_Pekerjaan",
+    "Jenis_Kelamin",
+    "Alasan_Utama_Memilih",
+    "Fasilitas_Tambahan_Diinginkan"
+  ],
+  "fitur_numerik": [
+    "Usia",
+    "Jarak_ke_Tempat_Kerja_Km"
+  ],
+  "kelas": [
+    "Exclusive",
+    "Standar"
+  ],
+  "nilai_kategori_valid": {
+    "Kategori_Pekerjaan": [
+      "Mahasiswa",
+      "Pekerja kantoran",
+      "Pekerja lapangan/ritel",
+      "Wirausaha/Freelance"
+    ],
+    "Jenis_Kelamin": [
+      "Laki-laki",
+      "Perempuan"
+    ],
+    "Alasan_Utama_Memilih": [
+      "Fasilitas",
+      "Harga",
+      "Keamanan",
+      "Kebersihan/lingkungan",
+      "Lokasi dekat tempat kerja"
+    ],
+    "Fasilitas_Tambahan_Diinginkan": [
+      "Air panas",
+      "Dapur bersama",
+      "Mesin cuci/laundry",
+      "Parkir lebih luas",
+      "Ruang kerja bersama",
+      "Tidak ada",
+      "WiFi lebih cepat"
+    ]
+  },
+  "rentang_numerik": {
+    "Usia": [
+      21.0,
+      40.0
+    ],
+    "Jarak_ke_Tempat_Kerja_Km": [
+      0.9,
+      9.0
+    ]
+  },
+  "catatan": "Prototipe berbasis data sintetik (40 baris). Skor belum terbukti di atas tebakan acak (p-value 0,229). Bukan untuk keputusan nyata."
+}

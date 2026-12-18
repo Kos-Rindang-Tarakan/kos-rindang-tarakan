@@ -1,0 +1,11 @@
+id,review_text,expected_sentiment,pred_linearsvc_cw,conf_linearsvc_cw,pred_indobert,conf_indobert,match_linearsvc_cw,match_indobert
+EDGE_01,"Lokasi memang dekat kantor dan admin ramah, tapi AC kamar bocor terus dan WiFi mati total seminggu bikin tidak betah.",Negatif,Positif,0.5362,Negatif,0.5915,False,True
+EDGE_02,"Kamarnya tidak kotor sama sekali, tidak berisik, dan tidak pernah ada masalah air selama saya tinggal di sini.",Positif,Positif,0.7915,Negatif,0.9844,True,False
+EDGE_03,"Awalnya terlihat bagus di foto, namun kenyataannya air sering mati dan kamar mandi kurang terawat.",Negatif,Negatif,0.8485,Negatif,0.9994,True,True
+EDGE_04,"Meski sempat khawatir soal parkiran, ternyata parkiran aman ada CCTV 24 jam dan kamarnya sangat nyaman.",Positif,Positif,0.8209,Positif,0.6442,True,True
+EDGE_05,"Bukan bermaksud menjelekkan, tapi kipas angin rusak dan dapur umum jorok membuat saya kecewa.",Negatif,Negatif,0.7764,Negatif,0.9994,True,True
+EDGE_06,"Harga Rp1,25 juta untuk Deluxe tidak terasa mahal karena AC dingin, WiFi ngebut, dan WC dalam bersih.",Positif,Positif,0.767,Positif,0.9997,True,True
+EDGE_07,Tidak direkomendasikan untuk WFH karena jaringan WiFi sangat lambat dan sering terputus.,Negatif,Positif,0.6647,Negatif,0.9984,False,True
+EDGE_08,"Tidak ada keluhan berarti selama 6 bulan, lingkungan asri dan sangat cocok untuk istirahat sepulang kerja.",Positif,Positif,0.9547,Positif,0.9997,True,True
+EDGE_09,Sayang sekali fasilitas Smart TV dan kulkas di kamar Exclusive kurang terawat padahal sewanya paling mahal.,Negatif,Negatif,0.5886,Negatif,0.999,True,True
+EDGE_10,"Pelayanan admin tidak pernah mengecewakan, setiap ada kendala kecil langsung ditangani dengan cepat.",Positif,Positif,0.9482,Positif,0.9994,True,True

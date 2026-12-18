@@ -1,0 +1,16 @@
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+httpx==0.29.0
+python-dotenv==1.2.4
+chromadb==1.5.9
+sentence-transformers==6.3.0
+torch==2.15.0
+transformers==5.25.1
+safetensors==0.8.0
+scikit-learn==1.6.1
+statsmodels==0.15.0
+# forecast_okupansi.joblib fails to unpickle on scipy 1.18 (KeyError: '_xp')
+scipy==1.16.3
+pandas==2.2.3
+joblib==1.6.0

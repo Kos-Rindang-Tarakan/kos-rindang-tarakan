@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.kosrindangtarakan.web.id/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.kosrindangtarakan.web.id/images/fasad-utama-kompleks-kos-rindang.jpg</image:loc>
+      <image:title>Kos Rindang Tarakan — Hunian Kos Nyaman, Asri &amp; Siap Huni</image:title>
+      <image:caption>Fasad utama kompleks hunian asri Kos Rindang Tarakan, Kalimantan Utara</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.kosrindangtarakan.web.id/kamar</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.kosrindangtarakan.web.id/images/eksterior-gedung-balkon-parkir-motor.jpg</image:loc>
+      <image:title>Katalog Tipe Kamar &amp; Stok Unit Real-Time | Kos Rindang Tarakan</image:title>
+      <image:caption>Eksterior bangunan dua lantai, balkon, dan area parkir motor Kos Rindang Tarakan</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.kosrindangtarakan.web.id/rekomendasi</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.kosrindangtarakan.web.id/images/kamar-exclusive-interior.jpg</image:loc>
+      <image:title>Rekomendasi Tipe Kamar AI | Kos Rindang Tarakan</image:title>
+      <image:caption>Interior kamar Exclusive dengan dapur mini Kos Rindang Tarakan</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.kosrindangtarakan.web.id/kalkulator</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.kosrindangtarakan.web.id/images/eksterior-fasad-unit-teras-dua-lantai.jpg</image:loc>
+      <image:title>Kalkulator Estimasi Biaya Sewa &amp; Add-ons | Kos Rindang Tarakan</image:title>
+      <image:caption>Fasad unit teras dua lantai hunian Kos Rindang Tarakan</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.kosrindangtarakan.web.id/lacak-booking</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.kosrindangtarakan.web.id/images/fasad-utama-kompleks-kos-rindang.jpg</image:loc>
+      <image:title>Lacak Status Booking &amp; Ulasan Penghuni | Kos Rindang Tarakan</image:title>
+      <image:caption>Fasad utama kompleks hunian asri Kos Rindang Tarakan, Kalimantan Utara</image:caption>
+    </image:image>
+  </url>
+</urlset>

@@ -1,0 +1,27 @@
+{
+  "label2id": {
+    "tanya_info_kamar": 0,
+    "simulasi_dan_pemesanan": 1,
+    "keluhan_fasilitas": 2,
+    "lainnya_out_of_context": 3
+  },
+  "id2label": {
+    "0": "tanya_info_kamar",
+    "1": "simulasi_dan_pemesanan",
+    "2": "keluhan_fasilitas",
+    "3": "lainnya_out_of_context"
+  },
+  "source_tag": "[DATA_DUMMY]",
+  "split_ratio": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total_samples": 880,
+  "class_distribution": {
+    "tanya_info_kamar": 340,
+    "keluhan_fasilitas": 140,
+    "lainnya_out_of_context": 160,
+    "simulasi_dan_pemesanan": 240
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "outOfContextKeywords": [
+    "resep",
+    "masak",
+    "politik",
+    "presiden",
+    "kripto",
+    "bitcoin",
+    "saham",
+    "cuaca",
+    "bola",
+    "film"
+  ],
+  "complaintKeywords": [
+    "rusak",
+    "bocor",
+    "mati",
+    "keluhan",
+    "komplain",
+    "kurang dingin",
+    "lapor",
+    "netes",
+    "mampet"
+  ],
+  "bookingKeywords": [
+    "booking",
+    "pesan",
+    "sewa",
+    "cara",
+    "bayar",
+    "simulasi",
+    "hold",
+    "kalkulator",
+    "lacak",
+    "add-on",
+    "laundry"
+  ],
+  "replies": {
+    "outOfContext": "Maaf, saya adalah Asisten khusus Kos Rindang Tarakan. Saya hanya membantu informasi kamar, fasilitas, simulasi biaya, pemesanan mandiri, dan laporan keluhan fasilitas kos.",
+    "complaint": "Terima kasih atas laporannya. Keluhan fasilitas Anda telah dicatat sebagai tiket prioritas untuk Admin PMS Kos Rindang Tarakan agar segera ditindaklanjuti.",
+    "booking": "Anda dapat memilih tipe kamar di halaman Kamar atau mensimulasikan total biaya + add-ons di halaman Kalkulator, lalu klik Booking Mandiri untuk menahan unit kamar sementara dan melakukan konfirmasi via WhatsApp Admin."
+  }
+}

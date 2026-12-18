@@ -1,0 +1,52 @@
+[
+  {
+    "id": "rev_501",
+    "booking_code": "KRT-20261015-011",
+    "room_name": "Deluxe",
+    "rating": 5,
+    "comment": "AC dingin, Wi-Fi stabil buat kerja remote, dan area parkir rapi dengan CCTV 24 jam.",
+    "sentiment": "POSITIF",
+    "confidence_score": 0.97,
+    "created_at": "2026-12-04T10:12:00Z"
+  },
+  {
+    "id": "rev_502",
+    "booking_code": "KRT-20260920-008",
+    "room_name": "Exclusive",
+    "rating": 5,
+    "comment": "Kamar luas dengan dapur mini, kulkas 2 pintu, dan balkon belakang bikin betah tinggal lama.",
+    "sentiment": "POSITIF",
+    "confidence_score": 0.95,
+    "created_at": "2026-11-29T15:40:00Z"
+  },
+  {
+    "id": "rev_503",
+    "booking_code": "KRT-20260911-002",
+    "room_name": "Ekonomi",
+    "rating": 4,
+    "comment": "Harga terjangkau karena listrik dan air sudah gratis, lingkungan juga teduh dan tenang.",
+    "sentiment": "POSITIF",
+    "confidence_score": 0.91,
+    "created_at": "2026-11-24T09:05:00Z"
+  },
+  {
+    "id": "rev_504",
+    "booking_code": "KRT-20260818-006",
+    "room_name": "Deluxe",
+    "rating": 2,
+    "comment": "Tekanan air sempat pelan pada jam berangkat kerja dan respon teknisi agak lama waktu akhir pekan.",
+    "sentiment": "NEGATIF",
+    "confidence_score": 0.93,
+    "created_at": "2026-11-18T18:22:00Z"
+  },
+  {
+    "id": "rev_505",
+    "booking_code": "KRT-20260725-005",
+    "room_name": "Exclusive",
+    "rating": 5,
+    "comment": "Pengelola ramah, prosedur check-in jelas, dan kebersihan pekarangan sangat terjaga.",
+    "sentiment": "POSITIF",
+    "confidence_score": 0.96,
+    "created_at": "2026-11-10T13:50:00Z"
+  }
+]
