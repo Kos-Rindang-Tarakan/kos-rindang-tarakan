@@ -1,92 +1,92 @@
-# Production Deployment
+# Deployment Production
 
-Production runs a single-host Docker Compose stack (`docker-compose.prod.yaml`): backend, AI service, WAHA, and Postgres on one internal network. Object storage is **external** (R2/AWS S3) — no storage service runs in production. The backend port binds to loopback only; a host reverse proxy (Nginx/Caddy) terminates TLS and fronts it.
+Production berjalan sebagai stack Docker Compose satu host (`docker-compose.prod.yaml`): backend, AI service, WAHA, dan Postgres pada satu jaringan internal. Object storage bersifat **eksternal** (R2/AWS S3) — tidak ada service storage yang berjalan di production. Port backend terikat loopback saja; reverse proxy host (Nginx/Caddy) mengakhiri TLS dan menjadi front-nya.
 
-## Topology
+## Topologi
 
 ```
-Internet ──HTTPS──▶ Host reverse proxy ──▶ 127.0.0.1:3001 backend (ghcr.io/kos-rindang-tarakan/kos-rindang-backend)
+Internet ──HTTPS──▶ Reverse proxy host ──▶ 127.0.0.1:3001 backend (ghcr.io/kos-rindang-tarakan/kos-rindang-backend)
                                               │
-                        compose network ──────┼── ai-service:8000 (ghcr.io/kos-rindang-tarakan/ai-service)
+                        jaringan compose ─────┼── ai-service:8000 (ghcr.io/kos-rindang-tarakan/ai-service)
                                               ├── waha:3000 (devlikeapro/waha:noweb)
-                                              └── db:5432 (postgres, unpublished)
-External S3/R2 ◀── backend presigned uploads / WAHA media stays local (text-only bot)
+                                              └── db:5432 (postgres, tidak diterbitkan)
+S3/R2 eksternal ◀── presigned upload backend / media WAHA tetap lokal (bot text-only)
 ```
 
-Only the backend port is published, and only on loopback. DB, AI service, and WAHA have **no published ports** in production — every hop is compose-network internal, including the WAHA webhook (`http://backend:3001/api/v1/webhook/whatsapp`).
+Hanya port backend yang diterbitkan, dan hanya di loopback. DB, AI service, dan WAHA **tidak memiliki port terpublikasi** di production — setiap hop bersifat internal jaringan compose, termasuk webhook WAHA (`http://backend:3001/api/v1/webhook/whatsapp`).
 
-## Prerequisites
+## Prasyarat
 
-- Docker + Compose v2 on the server
-- ~4 GB free disk for image pulls (AI service ≈1.4 GB, WAHA ≈0.5 GB) and ~2 GB RAM headroom (AI models + WAHA NOWEB)
-- GHCR pull access: if the packages are private, `docker login ghcr.io` with a `read:packages` token first
-- A reverse proxy with a TLS certificate for your API domain
+- Docker + Compose v2 di server
+- Ruang disk bebas ~4 GB untuk pull image (AI service ≈1,4 GB, WAHA ≈0,5 GB) dan headroom RAM ~2 GB (model AI + WAHA NOWEB)
+- Akses pull GHCR: bila package bersifat privat, `docker login ghcr.io` dengan token `read:packages` terlebih dahulu
+- Reverse proxy dengan sertifikat TLS untuk domain API Anda
 
 ## First deploy
 
 ```bash
-# 1. Prepare env files on the server (never commit these):
-cp .env.production.example .env        # fill every required value
-cp ai-service.env.example ai-service.env   # fill Agnes/Instabox keys, unquoted values
+# 1. Siapkan file env di server (tidak pernah di-commit):
+cp .env.production.example .env        # isi setiap nilai wajib
+cp ai-service.env.example ai-service.env   # isi kunci Agnes/Instabox, nilai tanpa kutip
 
-# 2. Pull images
+# 2. Pull image
 docker compose -f docker-compose.prod.yaml pull
 
-# 3. Migrate (one-off, same backend image)
+# 3. Migrasi (one-off, image backend yang sama)
 docker compose -f docker-compose.prod.yaml --profile migrate run --rm backend-migrate
 
-# 4. Seed first admin + catalog (one-off; idempotent)
+# 4. Seed admin pertama + katalog (one-off; idempoten)
 docker compose -f docker-compose.prod.yaml --profile migrate run --rm backend-migrate bun dist/seed.js
 
-# 5. Start the stack
+# 5. Jalankan stack
 docker compose -f docker-compose.prod.yaml up -d
 
-# 6. Verify
+# 6. Verifikasi
 curl http://127.0.0.1:3001/api/v1/health
 docker compose -f docker-compose.prod.yaml exec backend \
   bun -e "const r = await fetch('http://ai-service:8000/api/v1/ai/health'); console.log(r.status)"
 docker compose -f docker-compose.prod.yaml logs -f backend
 ```
 
-Then pair WhatsApp from the admin panel (see [whatsapp-setup.md](whatsapp-setup.md)) and point the reverse proxy at `127.0.0.1:3001`.
+Lalu pairing WhatsApp dari panel admin (lihat [whatsapp-setup.md](whatsapp-setup.md)) dan arahkan reverse proxy ke `127.0.0.1:3001`.
 
-## Environment notes
+## Catatan environment
 
-- Internal hostnames are forced by the compose file (`DB_HOST=db`, `AI_SERVICE_URL=http://ai-service:8000`, `WAHA_BASE_URL=http://waha:3000`, `WHATSAPP_WEBHOOK_URL=http://backend:3001/api/v1/webhook/whatsapp`) — the `.env` values for these only matter for non-compose runs.
-- `BETTER_AUTH_URL` must be the public proxy origin; `CORS_ORIGINS` the frontend origin(s). Cookie-carrying auth POSTs require a valid `Origin` header matching `trustedOrigins`.
-- WAHA sessions live in the same Postgres cluster (WAHA creates its own namespace databases; the entry database in its URL is the `postgres` maintenance DB) — so DB backups below also cover WhatsApp pairing state.
-- `WAHA_DASHBOARD_ENABLED` defaults to off via compose interpolation; leave it unset in production.
-- If you pinned `BACKEND_IMAGE_TAG`/`AI_IMAGE_TAG` (recommended after first deploy), updates and rollbacks are env changes, not file edits.
+- Hostname internal dipaksakan oleh file compose (`DB_HOST=db`, `AI_SERVICE_URL=http://ai-service:8000`, `WAHA_BASE_URL=http://waha:3000`, `WHATSAPP_WEBHOOK_URL=http://backend:3001/api/v1/webhook/whatsapp`) — nilai `.env` untuk ini hanya penting untuk run non-compose.
+- `BETTER_AUTH_URL` harus origin publik dari proxy; `CORS_ORIGINS` origin frontend. POST auth yang membawa cookie memerlukan header `Origin` valid yang cocok dengan `trustedOrigins`.
+- Sesi WAHA berada di cluster Postgres yang sama (WAHA membuat database namespace-nya sendiri; database entry pada URL-nya adalah DB maintenance `postgres`) — jadi backup DB di bawah juga mencakup state pairing WhatsApp.
+- `WAHA_DASHBOARD_ENABLED` default mati via interpolasi compose; biarkan unset di production.
+- Bila Anda men-pin `BACKEND_IMAGE_TAG`/`AI_IMAGE_TAG` (disarankan setelah first deploy), update dan rollback adalah perubahan env, bukan edit file.
 
-## Update procedure
+## Prosedur update
 
 ```bash
-# In .env: set BACKEND_IMAGE_TAG=sha-<new-short> (and AI_IMAGE_TAG likewise if updated)
+# Di .env: set BACKEND_IMAGE_TAG=sha-<short baru> (dan AI_IMAGE_TAG bila ikut berubah)
 docker compose -f docker-compose.prod.yaml pull backend ai-service
-# Migrate BEFORE recreating the backend:
+# Migrasi SEBELUM backend dibuat ulang:
 docker compose -f docker-compose.prod.yaml --profile migrate run --rm backend-migrate
 docker compose -f docker-compose.prod.yaml up -d backend ai-service
 curl http://127.0.0.1:3001/api/v1/health
 ```
 
-Images are published by GitHub Actions on every `main` push (`sha-<short>` + `latest`) and on `v*.*.*` tags (semver). Pinning to `sha-` tags is the reproducible path.
+Image diterbitkan oleh GitHub Actions pada setiap push `main` (`sha-<short>` + `latest`) dan pada tag `v*.*.*` (semver). Pin ke tag `sha-` adalah jalur yang reproducibel.
 
 ## Rollback
 
-Set the previous `sha-` tag in `.env` and `up -d` the affected service. Caveat: migrations are forward-only — rolling back code across a migration boundary requires the previous code to tolerate the new schema (additive migrations are safe; dropped columns are not). Pin _before_ deploying a migration you care about.
+Set tag `sha-` sebelumnya di `.env` lalu `up -d` service terkait. Peringatan: migrasi bersifat forward-only — rollback kode melewati batas migrasi memerlukan kode sebelumnya toleran terhadap skema baru (migrasi aditif aman; kolom yang di-drop tidak). Pin _sebelum_ men-deploy migrasi yang Anda pedulikan.
 
-## Backups
+## Backup
 
-- **Database**: `db_data` volume — schedule `pg_dump` from the db container (this also captures WAHA session state, which lives in Postgres).
-- **Object storage**: external provider's own versioning/lifecycle; room photos are uploads, not generated data.
-- **Env files**: store server `.env` + `ai-service.env` in your password manager — they hold every secret (auth, DB, S3, AI, WAHA keys).
+- **Database**: volume `db_data` — jadwalkan `pg_dump` dari container db (ini juga mencakup state sesi WAHA, yang berada di Postgres).
+- **Object storage**: versioning/lifecycle milik provider eksternal; foto kamar adalah upload, bukan data hasil generate.
+- **File env**: simpan `.env` + `ai-service.env` server di password manager — semua secret ada di sana (auth, DB, S3, AI, WAHA).
 
 ## Troubleshooting
 
-| Symptom                   | Check                                                                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Backend exits immediately | `docker compose logs backend` — config validation lists every missing/invalid env var by name                                |
-| `/health` 503             | DB unreachable: `exec backend` ping or `logs db`; migration profile run first?                                               |
-| Chat/recommendations 502  | AI service logs (`logs ai-service`); first ~30s after start is model loading (its `503` becomes our `502`)                   |
-| WhatsApp bot silent       | `GET /admin/whatsapp/session` (panel or curl with admin cookie) — see [whatsapp-setup.md](whatsapp-setup.md)                 |
-| Images 403 on upload      | Presigned PUT is direct-to-bucket: check the bucket CORS allows your frontend origin `PUT` + `Content-Type` (see `docs/s3/`) |
+| Gejala                 | Periksa                                                                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Backend langsung exit  | `docker compose logs backend` — validasi config mencantumkan setiap env yang hilang/tidak valid per nama                           |
+| `/health` 503          | DB tak terjangkau: ping dari `exec backend` atau `logs db`; profil migrasi sudah dijalankan?                                       |
+| Chat/rekomendasi 502   | Log AI service (`logs ai-service`); ~30 dtk pertama setelah start adalah pemuatan model (its `503` menjadi `502` kita)             |
+| Bot WhatsApp diam      | `GET /admin/whatsapp/session` (panel atau curl dengan cookie admin) — lihat [whatsapp-setup.md](whatsapp-setup.md)                 |
+| Gambar 403 saat upload | PUT presigned langsung ke bucket: cek CORS bucket mengizinkan origin frontend Anda untuk `PUT` + `Content-Type` (lihat `docs/s3/`) |

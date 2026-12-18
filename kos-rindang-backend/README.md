@@ -1,54 +1,54 @@
 # Kos Rindang Tarakan — Backend
 
-Backend API for **Kos Rindang Tarakan**, a boarding-house property-management system with AI assistance: room-type catalog with physical unit inventory, guest soft-hold booking with monthly/daily add-on pricing, an admin PMS (bookings, catalog, reviews, tickets, analytics), post-stay reviews enriched by AI sentiment analysis, a public web-widget AI chat, and a WhatsApp admin assistant (WAHA) that answers stock/operational questions from realtime database snapshots.
+API backend untuk **Kos Rindang Tarakan**, sistem property-management hunian kos dengan bantuan AI: katalog tipe kamar dengan inventaris unit fisik, booking soft-hold tamu dengan harga add-on bulanan/harian, PMS admin (booking, katalog, ulasan, tiket, analitik), ulasan pasca-sewa yang diperkaya analisis sentimen AI, chat web-widget AI publik, dan asisten WhatsApp admin (WAHA) yang menjawab pertanyaan stok/operasional dari snapshot database real-time.
 
-## Features
+## Fitur
 
-- **Catalog**: room types (Ekonomi, Deluxe, Exclusive) with physical units (`E01…`, `D01…`, `X01…`), facilities, and S3-hosted photos via presigned uploads
-- **Booking**: guest soft-hold (24h) on a _specific unit_, add-on pricing by month or by day, booking-code tracking, WhatsApp confirm link
-- **Admin PMS**: booking approve/reject/complete, room/add-on CRUD, unit management, review moderation list with sentiment summary, ticket list/resolve, occupancy KPI + AI forecast
-- **AI integration** (separate FastAPI service): web-widget chat with persisted sessions/messages and ticket escalation, sentiment analysis for reviews (+ backfill), room recommendations, occupancy forecasting
-- **WhatsApp admin bot**: WAHA (NOWEB) webhook → realtime KPI snapshot → AI answer → reply in WhatsApp; pairing managed from the admin panel
+- **Katalog**: tipe kamar (Ekonomi, Deluxe, Exclusive) dengan unit fisik (`E01…`, `D01…`, `X01…`), fasilitas, dan foto yang di-host di S3 via presigned upload
+- **Booking**: soft-hold tamu (24 jam) pada _unit tertentu_, harga add-on per bulan atau per hari, pelacakan kode booking, tautan konfirmasi WhatsApp
+- **PMS Admin**: approve/reject/complete booking, CRUD kamar/add-on, manajemen unit, daftar moderasi ulasan dengan ringkasan sentimen, daftar/selesaikan tiket, KPI okupansi + forecast AI
+- **Integrasi AI** (AI service FastAPI terpisah): chat web-widget dengan sesi/pesan terpersistensi dan eskalasi tiket, analisis sentimen ulasan (+ backfill), rekomendasi kamar, forecasting okupansi
+- **Bot WhatsApp admin**: webhook WAHA (NOWEB) → snapshot KPI real-time → jawaban AI → balasan di WhatsApp; pairing dikelola dari panel admin
 
-## Tech stack
+## Stack teknologi
 
-| Layer       | Choice                                                                |
-| ----------- | --------------------------------------------------------------------- |
-| Runtime     | Bun 1.4.4 + TypeScript + Express 5                                    |
-| Database    | PostgreSQL via Drizzle ORM                                            |
-| Auth        | better-auth (email/password, cookie sessions, admin role)             |
-| Storage     | S3-compatible (RustFS locally, R2/object storage in production)       |
-| AI services | FastAPI companion service (chat, sentiment, recommendation, forecast) |
-| WhatsApp    | WAHA (NOWEB engine)                                                   |
-| Delivery    | Docker images on GHCR, GitHub Actions CI                              |
+| Layer      | Pilihan                                                               |
+| ---------- | --------------------------------------------------------------------- |
+| Runtime    | Bun 1.4.4 + TypeScript + Express 5                                    |
+| Database   | PostgreSQL via Drizzle ORM                                            |
+| Auth       | better-auth (email/password, sesi cookie, role admin)                 |
+| Storage    | S3-compatible (RustFS lokal, R2/object storage di production)         |
+| Layanan AI | FastAPI companion service (chat, sentiment, recommendation, forecast) |
+| WhatsApp   | WAHA (engine NOWEB)                                                   |
+| Delivery   | Docker image di GHCR, CI GitHub Actions                               |
 
-## Quickstart (local development)
+## Mulai cepat (pengembangan lokal)
 
-Prerequisites: Bun ≥ 1.4.4, Docker + Docker Compose.
+Prasyarat: Bun ≥ 1.4.4, Docker + Docker Compose.
 
 ```bash
 bun install
-cp .env.example .env                 # fill all required values (see Environment)
-cp ai-service.env.example ai-service.env   # optional: only needed for --profile ai
+cp .env.example .env                 # isi semua nilai wajib (lihat Environment)
+cp ai-service.env.example ai-service.env   # opsional: hanya untuk --profile ai
 
 docker compose up -d db s3-storage   # Postgres + RustFS
 bun run db:migrate
-bun run db:seed                      # admin user (from ADMIN_* env), catalog, physical units, occupied seed bookings
+bun run db:seed                      # user admin (dari env ADMIN_*), katalog, unit fisik, booking seed terisi
 bun run dev                          # http://127.0.0.1:3001/api/v1/health
 ```
 
-Optional AI/WhatsApp services (separate images, pull from GHCR):
+Layanan AI/WhatsApp opsional (image terpisah, pull dari GHCR):
 
 ```bash
-docker compose --profile ai up -d    # AI service on 127.0.0.1:8000 (models load ~30s)
-docker compose --profile waha up -d  # WAHA on 127.0.0.1:3000 — see docs/whatsapp-setup.md for pairing
+docker compose --profile ai up -d    # AI service di 127.0.0.1:8000 (model termuat ~30 dtk)
+docker compose --profile waha up -d  # WAHA di 127.0.0.1:3000 — lihat docs/whatsapp-setup.md untuk pairing
 ```
 
-Seeded data mirrors the real property: 46 units with **6 vacant** (E04–E05, D25–D26, X14–X15); the 40 occupied units carry clearly-labeled synthetic `Penghuni Seed …` bookings so public stock, admin views, and KPI checks are realistic out of the box.
+Data hasil seed mencerminkan properti nyata: 46 unit dengan **6 kosong** (E04–E05, D25–D26, X14–X15); ke-40 unit terisi membawa booking sintetis berlabel jelas `Penghuni Seed …` sehingga stok publik, tampilan admin, dan pengecekan KPI realistis sejak awal.
 
-### Ports
+### Port
 
-| Service             | Address                             |
+| Service             | Alamat                              |
 | ------------------- | ----------------------------------- |
 | Backend API         | `127.0.0.1:3001` (prefix `/api/v1`) |
 | Postgres            | `127.0.0.1:5432`                    |
@@ -58,68 +58,68 @@ Seeded data mirrors the real property: 46 units with **6 vacant** (E04–E05, D2
 
 ## Environment
 
-All configuration is validated at boot by the Zod schema in `src/config.ts` — the server refuses to start with missing/invalid values. Copy `.env.example` as the template; see **Configuration archetypes**:
+Seluruh konfigurasi divalidasi saat boot oleh skema Zod di `src/config.ts` — server menolak mulai dengan nilai hilang/tidak valid. Salin `.env.example` sebagai templat; lihat **Arketipe konfigurasi**:
 
-- **Backend-consumed** (in `src/config.ts`): database, auth secrets, admin credentials, S3, `AI_SERVICE_URL`, `WAHA_BASE_URL`, `WAHA_API_KEY`, `WHATSAPP_WEBHOOK_URL`
-- **WAHA-container only** (compose): dashboard toggles/credentials, `WAHA_LOG_*`, engine/version settings — documented in `docs/whatsapp-setup.md`
+- **Dikonsumsi backend** (di `src/config.ts`): database, secret auth, kredensial admin, S3, `AI_SERVICE_URL`, `WAHA_BASE_URL`, `WAHA_API_KEY`, `WHATSAPP_WEBHOOK_URL`
+- **Hanya container WAHA** (compose): toggle/kredensial dashboard, `WAHA_LOG_*`, pengaturan engine/versi — didokumentasikan di `docs/whatsapp-setup.md`
 
-## Production deployment
+## Deployment production
 
-See **[docs/deployment.md](docs/deployment.md)** — production compose stack (`docker-compose.prod.yaml`), first-deploy sequence (migrate + seed one-offs), update/rollback via image tags, backups, and health verification. Backend and AI images publish to `ghcr.io/kos-rindang-tarakan/*` from GitHub Actions on `main` pushes and `v*.*.*` tags.
+Lihat **[docs/deployment.md](docs/deployment.md)** — stack compose production (`docker-compose.prod.yaml`), urutan first-deploy (one-off migrate + seed), update/rollback via tag image, backup, dan verifikasi kesehatan. Image backend dan AI terbit ke `ghcr.io/kos-rindang-tarakan/*` dari GitHub Actions pada push `main` dan tag `v*.*.*`.
 
-## WhatsApp admin bot
+## Bot WhatsApp admin
 
-See **[docs/whatsapp-setup.md](docs/whatsapp-setup.md)** — WAHA provisioning/pairing (dashboard locally, admin-panel endpoints in production), environment matrix, and troubleshooting.
+Lihat **[docs/whatsapp-setup.md](docs/whatsapp-setup.md)** — provisioning/pairing WAHA (dashboard lokal, endpoint panel admin di production), matriks environment, dan troubleshooting.
 
-## API contract
+## Kontrak API
 
-The backend contract is maintained in the Bruno collection (source of truth); `openapi.yaml` at the repo root is its local export and is **gitignored** — regenerate/export your copy from Bruno before relying on it. The AI companion service contract lives alongside this repo (`../kos-rindang-ai-service.yaml`, likewise not tracked here). All backend routes are under `/api/v1`, auth under `/api/v1/auth` (native better-auth endpoints only).
+Kontrak backend dikelola di koleksi Bruno (sumber kebenaran); `openapi.yaml` di root repo adalah export lokalnya dan **di-gitignore** — regenerasi/export salinan Anda dari Bruno sebelum mengandalkannya. Kontrak AI companion service ada di samping repo ini (`../kos-rindang-ai-service.yaml`, juga tidak terlacak di sini). Semua route backend berada di `/api/v1`, auth di `/api/v1/auth` (hanya endpoint native better-auth).
 
-## Architecture
+## Arsitektur
 
-Strict one-way layering — routes → controllers → services → repositories:
+Layering satu arah yang ketat — routes → controllers → services → repositories:
 
 ```
 src/
-  routes/         HTTP wiring only (method, path, middleware, handler)
-  controllers/    req/res translation + envelope; no business rules, no DB
-  services/       business logic; calls repositories; owns transactions
-  repositories/   all Drizzle/SQL access; no rules, no AppError
-  schemas/        Zod request schemas + inferred input types
-  db/             Drizzle client, schema, relations, seed
-  lib/            config, logger, errors, http, auth, storage, AI/WAHA clients
-  middleware/     validate, requireAdmin, webhook HMAC, error handling
+  routes/         wiring HTTP saja (method, path, middleware, handler)
+  controllers/    translasi req/res + envelope; tanpa aturan bisnis, tanpa DB
+  services/       logika bisnis; memanggil repositories; memiliki transaksi
+  repositories/   seluruh akses Drizzle/SQL; tanpa aturan, tanpa AppError
+  schemas/        skema request Zod + tipe input hasil inferensi
+  db/             klien Drizzle, schema, relations, seed
+  lib/            config, logger, errors, http, auth, storage, klien AI/WAHA
+  middleware/     validate, requireAdmin, HMAC webhook, error handling
 ```
 
-Conventions that shape the code (full detail in [`AGENTS.md`](AGENTS.md)):
+Konvensi yang membentuk kode (detail lengkap di [`AGENTS.md`](AGENTS.md)):
 
-- Success envelope `{success, message, data}`; errors are `AppError` codes from the registry in `src/lib/errors.ts`
-- Stock is _derived_ from physical units (approved + unexpired soft-holds), never stored counters
-- Calendar dates are WITA (`Asia/Makassar`) via `src/lib/date.ts` — never host/UTC-derived
-- Booking creation locks the chosen unit row; review submission locks the booking row
+- Envelope sukses `{success, message, data}`; error adalah kode `AppError` dari registry di `src/lib/errors.ts`
+- Stok _diturunkan_ dari unit fisik (approved + soft-hold belum kedaluwarsa), tidak pernah counter tersimpan
+- Tanggal kalender adalah WITA (`Asia/Makassar`) via `src/lib/date.ts` — tidak pernah diturunkan dari host/UTC
+- Pembuatan booking mengunci baris unit yang dipilih; submit ulasan mengunci baris booking
 
-## Testing
+## Pengujian
 
 ```bash
 bun run test
 ```
 
-Runs three isolated suites (mocked modules cannot leak across processes):
+Menjalankan tiga suite terisolasi (modul yang di-mock tidak dapat bocor antar proses):
 
-1. **Pure unit** (`src/lib`, pricing/images helpers) — no DB/network
-2. **Mocked services** (chat, WhatsApp pairing) — repositories/AI/WAHA clients stubbed
-3. **Repository integration** (`src/repositories`) — against a disposable `*_test` database the harness creates and migrates automatically; requires a reachable Postgres (`docker compose up -d db`). The harness force-suffixes the DB name with `_test` and aborts otherwise, so your dev data is never touched.
+1. **Unit murni** (`src/lib`, helper pricing/images) — tanpa DB/network
+2. **Service dengan mock** (chat, pairing WhatsApp) — repositories/klien AI/WAHA di-stub
+3. **Integrasi repository** (`src/repositories`) — terhadap database `*_test` sekali pakai yang dibuat dan dimigrasikan harness otomatis; memerlukan Postgres yang terjangkau (`docker compose up -d db`). Harness memaksa sufiks `_test` pada nama DB dan abort selain itu, sehingga data dev Anda tidak pernah tersentuh.
 
-GitHub Actions (`ci.yaml`) runs the same suites plus format/lint/typecheck; `docker.yaml` builds the image, smoke-tests migrations + boot/health against a Postgres service, then publishes to GHCR.
+GitHub Actions (`ci.yaml`) menjalankan suite yang sama plus format/lint/typecheck; `docker.yaml` membangun image, smoke-test migrasi + boot/health terhadap Postgres service, lalu menerbitkan ke GHCR.
 
-## Project structure
+## Struktur proyek
 
 ```
-src/            application code (layers above)
-drizzle/        generated migrations (always committed)
-docs/           deployment + WhatsApp runbooks, S3 bucket configs
-.github/workflows/  CI verify + GHCR publish pipelines
-scripts/        repo bootstrap tooling (git-hook installer)
+src/            kode aplikasi (layer di atas)
+drizzle/        migrasi hasil generate (selalu di-commit)
+docs/           runbook deployment + WhatsApp, config bucket S3
+.github/workflows/  pipeline CI verify + publish GHCR
+scripts/        tooling bootstrap repo (git-hook installer)
 ```
 
-Git hooks in `.githooks/` (installed by `bun install`) enforce formatting, lint, typecheck, and Conventional Commits on commit/push.
+Git hook di `.githooks/` (dipasang oleh `bun install`) menegakkan formatting, lint, typecheck, dan Conventional Commits saat commit/push.
