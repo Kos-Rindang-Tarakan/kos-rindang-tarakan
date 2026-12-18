@@ -8,7 +8,7 @@ Layanan **FastAPI Gen AI (`ai-service`)** ini menyelesaikan masalah tersebut mel
 
 1. **Intent Router (4 Kelas):** Mengklasifikasikan setiap pesan masuk (Web & WhatsApp) agar pertanyaan kos dijawab oleh RAG, keluhan fasilitas langsung dieskalasi sebagai tiket prioritas ke Panel Admin PMS, dan pertanyaan di luar konteks ditolak sopan tanpa membuang kuota LLM.
 2. **Chatbot Hybrid RAG Dual-LLM 24/7:** Menjawab pertanyaan kamar, fasilitas, simulasi biaya/add-ons, dan cara pemesanan mandiri berdasarkan basis pengetahuan terverifikasi di **ChromaDB** + injeksi stok kamar _real-time_ dari PostgreSQL, menggunakan **Agnes AI Official API** dengan _auto-fallback_ ke LLM lokal **qwen3:1.7b** di VM Instabox.
-3. **Analisis Sentimen Ulasan Pasca-Sewa (2 Kelas — Khusus Admin):** Mengklasifikasikan ulasan penghuni yang masa sewanya telah **Selesai (`Completed`)** menjadi `Positif` atau `Negatif` untuk analitik internal di Panel Admin PMS dan Dasbor Streamlit Data Science (tidak ditampilkan ke halaman publik).
+3. **Analisis Sentimen Ulasan Pasca-Sewa (2 Kelas — Khusus Admin):** Mengklasifikasikan ulasan penghuni yang masa sewanya telah **Selesai (`Completed`)** menjadi `Positif` atau `Negatif` untuk analitik internal di Panel Admin PMS **dan Dasbor Bisnis Streamlit** (tidak ditampilkan ke halaman publik). Dasbor Streamlit adalah aplikasi terpisah milik tim DS yang di-host di Streamlit Cloud — bukan bagian dari stack container repo ini.
 4. **Rekomendasi Tipe Kamar (Prototipe — Tim Data Science):** Menyarankan tipe kamar `Exclusive` atau `Standar` (Ekonomi/Deluxe) beserta peluangnya berdasarkan profil calon penghuni, menggunakan model Logistic Regression dari tim Data Science.
 5. **Prediksi Okupansi Bulanan (Prototipe — Tim Data Science):** Meramal tingkat okupansi total 46 kamar hingga 6 bulan ke depan beserta batas bawah dan atasnya untuk menu Analitik Bisnis di Panel Admin PMS, menggunakan model Holt-Winters dari tim Data Science.
 
@@ -17,7 +17,7 @@ Layanan **FastAPI Gen AI (`ai-service`)** ini menyelesaikan masalah tersebut mel
 ## 2. Arsitektur Layanan Gen AI
 
 1. **Alur Chatbot (`POST /api/v1/ai/chat`):**
-   - Pesan dari Web Widget atau Webhook WhatsApp Cloud API diteruskan oleh Express.js (bersama `room_stock_snapshot` real-time dari PostgreSQL).
+   - Pesan dari Web Widget diteruskan oleh Express.js (bersama `room_stock_snapshot` real-time dari PostgreSQL). Pesan WhatsApp **Admin** memakai endpoint terpisah `/api/v1/ai/chat/whatsapp` (lihat alur 3) — gateway WhatsApp memakai **WAHA (NOWEB)**, bukan WhatsApp Cloud API, dan hanya melayani Admin (bukan intake pelanggan).
    - Validasi Pydantic menolak input kosong atau hanya berisi simbol (`422 Unprocessable Entity`).
    - `app/preprocessing.py` membersihkan teks, lalu **IndoBERT Intent Router** (`mcqeems/kos-rindang-indobert-intent`, _confidence threshold_ `0.75`) mengarahkan alur:
      - `lainnya_out_of_context` → respons penolakan sopan (`rule_guardrail`).
@@ -27,7 +27,7 @@ Layanan **FastAPI Gen AI (`ai-service`)** ini menyelesaikan masalah tersebut mel
    - Validasi Pydantic menolak teks kosong/simbol (`422`) dan menolak pesanan yang belum berstatus `Completed`/`Selesai` (`400`).
    - **TF-IDF + LinearSVC** (19 KB) memprediksi `Positif` / `Negatif` `.
 3. **Alur Asisten WhatsApp Admin (`POST /api/v1/ai/chat/whatsapp`):**
-   - Khusus nomor WhatsApp Admin. Express.js menerima semua pesan di `/api/v1/webhook/whatsapp`, meneruskan pesan dari nomor Admin ke endpoint ini, dan pesan dari nomor lain ke `/api/v1/ai/chat` dengan `channel: "whatsapp"`. Verifikasi nomor Admin dilakukan di Express.js.
+   - Khusus nomor WhatsApp Admin. Express.js menerima pesan WhatsApp Admin (gateway **WAHA**, bukan Cloud API) di `/api/v1/webhook/whatsapp`, memverifikasi nomor pengirim adalah Admin, lalu meneruskannya ke endpoint ini dengan snapshot KPI real-time sebagai `information`. Pesan dari nomor non-Admin diabaikan oleh Backend (tidak diteruskan ke `/api/v1/ai/chat`). Verifikasi nomor Admin dilakukan di Express.js.
    - Request: `message` (wajib) dan `information` (opsional, teks/JSON string bebas format maks. 8000 karakter berisi data real-time dari PostgreSQL, mis. response `GET /admin/analytics/kpi` atau `GET /rooms`).
    - Tanpa Intent Router. Retrieval Top-3 dari koleksi ChromaDB terpisah `kos_rindang_admin_kb_v1` (`data/kb_kos_rindang_admin_rag.json`: data tetap kamar dan panduan fitur Panel Admin PMS) → _system prompt_ khusus Admin → Dual-LLM yang sama dengan chatbot.
    - Angka yang selalu berubah (stok, booking, tiket, KPI, prediksi, ulasan, harga add-ons) hanya dijawab dari `information`. Jika tidak tersedia, asisten meminta Admin mengecek Panel Admin di https://kosrindangtarakan.web.id.
@@ -39,6 +39,10 @@ Layanan **FastAPI Gen AI (`ai-service`)** ini menyelesaikan masalah tersebut mel
    - Dipanggil Express.js untuk `GET /admin/analytics/forecast`. Body: `months_ahead` (1–6) dan `date` (`YYYY-MM-DD`, mis. `2026-11-01`). Hanya bulan pada `date` yang dipakai, dan ramalan dimulai dari bulan berikutnya.
    - `models/forecast_holtwinters_best/forecast_okupansi.joblib` (Holt-Winters aditif, musiman 12 bulan, tanpa tren) mengembalikan `historical` (12 bulan terakhir data latih), `forecast` (`predicted_occupancy_rate`, `lower_bound`, `upper_bound` dalam persen), dan `warnings`. Rentang dihitung saat _startup_ dengan cara yang sama seperti notebook DS (persentil ke-80 galat uji bergulir).
    - Model hanya meramal Desember 2026 sampai Mei 2027, sehingga `date` yang diterima adalah `2026-11-01` sampai `2027-04-30`. Di luar itu, atau jika `months_ahead` di luar 1–6, endpoint mengembalikan `422`. Jika `months_ahead` melewati Mei 2027, bulan yang tersisa dikembalikan beserta `warnings`.
+6. **Dasbor Bisnis Streamlit (Tim Data Science):**
+   - URL publik: https://dashboard-kost-rindang.streamlit.app/ (Streamlit Cloud; aplikasi terpisah milik tim DS — source code-nya tidak ada di repo ini maupun stack container).
+   - Cakupan (Project Plan fitur 15): KPI okupansi, laporan permintaan bulanan, analitik sentimen ulasan, serta grafik forecasting Holt-Winters (historis vs proyeksi beserta batas kepercayaan) — payload yang sama dengan yang dikonsumsi Panel Admin PMS.
+   - Dasbor ini berjalan di atas **dataset DS sendiri** (data latih/sintetis), bukan PostgreSQL PMS. Permukaan data-live untuk Admin adalah halaman Analytics & Reviews di Panel Admin PMS; Streamlit adalah permukaan storytelling/demo Data Science (termasuk artefak demo PIC UMKM pada Project Plan).
 
 ---
 
