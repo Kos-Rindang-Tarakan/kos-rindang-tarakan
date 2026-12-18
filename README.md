@@ -1,16 +1,16 @@
 # Kos Rindang Tarakan — Aplikasi Terpadu
 
-Platform web terintegrasi untuk **Kos Rindang Tarakan** (Tarakan, Kalimantan Utara): kanal informasi & pemesanan mandiri untuk calon penghuni plus Property Management System (PMS) untuk admin — dengan bantuan AI di chat, rekomendasi, analisis sentimen, dan forecasting okupansi. Proyek Capstone **ASHA 2026 · Tim A26-CS003**.
+Platform web terintegrasi untuk **Kos Rindang Tarakan** (Tarakan, Kalimantan Utara): kanal informasi & pemesanan mandiri untuk calon penghuni plus Property Management System (PMS) untuk admin — dengan bantuan AI di chat, rekomendasi, analisis sentimen, dan forecasting okupansi. Proyek Capstone **ASAH 2026 · Tim A26-CS003**.
 
 ## Repositori
 
 Workspace ini adalah meta-root di atas tiga repositori Git yang independen:
 
-| Folder | Stack | Fungsi |
-|---|---|---|
-| [`kos-rindang-frontend/`](kos-rindang-frontend/) | React 19 + Vite + Tailwind v4 (Vercel) | Situs publik (katalog, kalkulator, rekomendasi, pelacakan, ulasan, widget chat) + Panel Admin PMS |
-| [`kos-rindang-backend/`](kos-rindang-backend/) | Bun + Express 5 + Drizzle/PostgreSQL (image GHCR) | REST API (`/api/v1`): booking soft-hold per unit fisik, operasi admin, orkestrasi AI/WAHA, persistensi chat |
-| [`kos-rindang-ai-service/`](kos-rindang-ai-service/) | FastAPI + ChromaDB + IndoBERT/LinearSVC/Holt-Winters (image GHCR) | Intent routing + hybrid RAG chat, klasifikasi sentimen, rekomendasi kamar, forecasting okupansi |
+| Folder                                               | Stack                                                             | Fungsi                                                                                                      |
+| ---------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [`kos-rindang-frontend/`](kos-rindang-frontend/)     | React 19 + Vite + Tailwind v4 (Vercel)                            | Situs publik (katalog, kalkulator, rekomendasi, pelacakan, ulasan, widget chat) + Panel Admin PMS           |
+| [`kos-rindang-backend/`](kos-rindang-backend/)       | Bun + Express 5 + Drizzle/PostgreSQL (image GHCR)                 | REST API (`/api/v1`): booking soft-hold per unit fisik, operasi admin, orkestrasi AI/WAHA, persistensi chat |
+| [`kos-rindang-ai-service/`](kos-rindang-ai-service/) | FastAPI + ChromaDB + IndoBERT/LinearSVC/Holt-Winters (image GHCR) | Intent routing + hybrid RAG chat, klasifikasi sentimen, rekomendasi kamar, forecasting okupansi             |
 
 Layanan pendukung (profil compose, semuanya loopback/internal di production): PostgreSQL, RustFS/S3 (dev) atau S3/R2 eksternal (prod), dan **WAHA** (engine NOWEB) untuk asisten WhatsApp khusus admin. Server LLM fallback lokal dapat berjalan di VM terpisah (Instabox) — lihat README AI service.
 
@@ -35,7 +35,7 @@ Layanan pendukung (profil compose, semuanya loopback/internal di production): Po
 
 **Alur utama**
 
-1. **Booking tamu** — pilih *unit fisik tertentu* dari katalog real-time → soft-hold (24 jam, baris unit terkunci, aman dari race) → konfirmasi WhatsApp 1-tap opsional → admin approve/reject/complete di PMS → stok publik berkurang otomatis dari okupansi unit.
+1. **Booking tamu** — pilih _unit fisik tertentu_ dari katalog real-time → soft-hold (24 jam, baris unit terkunci, aman dari race) → konfirmasi WhatsApp 1-tap opsional → admin approve/reject/complete di PMS → stok publik berkurang otomatis dari okupansi unit.
 2. **Chat AI (web + WhatsApp)** — backend menyimpan sesi/pesan, melampirkan snapshot stok real-time (web) atau snapshot KPI (WhatsApp admin), meneruskan ke AI service; keluhan fasilitas dieskalasi menjadi tiket terstruktur.
 3. **Ulasan** — hanya booking `COMPLETED` yang boleh ulasan; sentimen diklasifikasikan AI service saat submit (best-effort) dengan endpoint backfill admin untuk yang terlewat.
 4. **Analitik** — PMS mengonsumsi KPI hasil hitung backend dan meneruskan permintaan forecast ke Holt-Winters AI service.
