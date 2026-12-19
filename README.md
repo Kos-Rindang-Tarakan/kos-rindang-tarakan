@@ -1,4 +1,4 @@
-# Kos Rindang Tarakan — Aplikasi Terpadu
+# Kos Rindang Tarakan
 
 Platform web terintegrasi untuk **Kos Rindang Tarakan** (Tarakan, Kalimantan Utara): kanal informasi & pemesanan mandiri untuk calon penghuni plus Property Management System (PMS) untuk admin — dengan bantuan AI di chat, rekomendasi, analisis sentimen, dan forecasting okupansi. Proyek Capstone **ASAH 2026 · Tim A26-CS003**.
 
@@ -71,7 +71,7 @@ WhatsApp (WAHA) bersifat opsional secara lokal: `docker compose --profile waha u
 
 - **[Panduan Pengguna](docs/user-guide.md)** — Panduan operasional Customer & Admin
 - **[Kamus Data](docs/data-dictionary.md)** — Entitas, field, kontrak AI, silsilah data sintetis
-- README per repo: [frontend](kos-rindang-frontend/README.md) · [backend](kos-rindang-backend/README.md) · [AI service](kos-rindang-ai-service/README.md)
+- README per repo (Untuk Menjalankan Aplikasi): [frontend](kos-rindang-frontend/README.md) · [backend](kos-rindang-backend/README.md) · [AI service](kos-rindang-ai-service/README.md)
 - Runbook backend: [deployment](kos-rindang-backend/docs/deployment.md) · [WhatsApp](kos-rindang-backend/docs/whatsapp-setup.md)
 - Kontrak API: dikelola di **koleksi Bruno** (file `openapi.yaml` backend adalah export lokalnya yang di-gitignore); spesifikasi AI service di `kos-rindang-ai-service/api-specs/`
 
@@ -88,3 +88,17 @@ Dicatat apa adanya terhadap [`kos-rindang-frontend/docs/` (Project Plan)](https:
 ## Kejujuran data
 
 Data katalog (tipe kamar, harga, fasilitas, kode unit) adalah data UMKM nyata. Riwayat okupansi, chat, sentimen, dan dataset pelatihan rekomendasi/forecast adalah **sintetis `[DATA_DUMMY]`**, dilabeli apa adanya di mana pun muncul — lihat [Kamus Data](docs/data-dictionary.md) untuk silsilah dan batasannya.
+
+## Model ML
+
+Dalam proyek ini ada total 6 model Machine Learning yaitu Intent Classification (IndoBERT dan TF-IDF + LinearSVC), Sentiment Analysis (IndoBERT dan TF-IDF + LinearSVC), Occupancy Forecasting (HoltWinters), Multi Classification for Recommendation (LogReg).
+
+| Tugas                                   | Model                        | File / Tautan                                                                                                                                                                                                    |
+| --------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Intent Classification                   | IndoBERT                     | [Google Drive (bobot model)](https://drive.google.com/drive/folders/1pZgHVZF8QgLw3a4jmuEz8-xTh-calNXI?usp=sharing) · [Konfigurasi & Tokenizer](kos-rindang-ai-service/models/intent_indobert_best/)              |
+| Intent Classification                   | TF-IDF + LinearSVC           | [`intent_tfidf_linearsvc.joblib`](kos-rindang-ai-service/models/intent_tfidf_linearsvc_best/intent_tfidf_linearsvc.joblib)                                                                                       |
+| Sentiment Analysis                      | IndoBERT                     | [Google Drive (bobot model)](https://drive.google.com/drive/folders/18-0NISEBEGvwACzfJv0Ii4IYLYW_GPIS?usp=sharing) · [Konfigurasi & Tokenizer](kos-rindang-ai-service/models/sentiment_indobert_best/)           |
+| Sentiment Analysis                      | TF-IDF + LinearSVC           | [`sentiment_tfidf_linearsvc.joblib`](kos-rindang-ai-service/models/sentiment_tfidf_linearsvc_best/sentiment_tfidf_linearsvc.joblib)                                                                              |
+| Occupancy Forecasting                   | Holt-Winters                 | [`forecast_okupansi.joblib`](kos-rindang-ai-service/models/forecast_holtwinters_best/forecast_okupansi.joblib)                                                                                                   |
+| Multi Classification for Recommendation | Logistic Regression (LogReg) | [`model_rekomendasi.joblib`](kos-rindang-ai-service/models/recommendation_logreg_best/model_rekomendasi.joblib)                                                                                                  |
+
