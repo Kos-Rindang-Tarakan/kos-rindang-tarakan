@@ -1,4 +1,12 @@
-# Kos Rindang Tarakan
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="kos-rindang-frontend/public/images/logo-transparent-gold.png" />
+    <source media="(prefers-color-scheme: light)" srcset="kos-rindang-frontend/public/images/logo-transparent-green.png" />
+    <img src="kos-rindang-frontend/public/images/logo-transparent-green.png" alt="Logo Kos Rindang Tarakan" width="240" />
+  </picture>
+</p>
+
+<h1 align="center">Kos Rindang Tarakan</h1>
 
 Platform web terintegrasi untuk **Kos Rindang Tarakan** (Tarakan, Kalimantan Utara): kanal informasi & pemesanan mandiri untuk calon penghuni plus Property Management System (PMS) untuk admin — dengan bantuan AI di chat, rekomendasi, analisis sentimen, dan forecasting okupansi. Proyek Capstone **ASAH 2026 · Tim A26-CS003**.
 
